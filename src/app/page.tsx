@@ -8,7 +8,7 @@ export default function Home() {
       <div className="mx-auto max-w-3xl text-center">
         <h1 className="text-3xl font-semibold sm:text-4xl">Green Ledger</h1>
         <p className="text-muted-foreground mt-3 text-base text-balance sm:text-lg">
-          Connecting Innovertors to Ivestors{" "}
+Connecting Innovators with Investors
         </p>
         <div className="mx-auto mt-6 flex max-w-sm flex-col gap-3 sm:flex-row sm:justify-center">
           <Button asChild>

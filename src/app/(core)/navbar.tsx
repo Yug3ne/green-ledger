@@ -1,7 +1,5 @@
-
 import { UserDropdown } from "@/components/user-dropdown";
 import { getServerSession } from "@/lib/get-session";
-
 
 import Link from "next/link";
 
@@ -18,11 +16,17 @@ export async function Navbar() {
           href="/dashboard"
           className="flex items-center gap-2 font-semibold"
         >
-          
-  Green Ledger
+          Green Ledger
         </Link>
         <div className="flex items-center gap-2">
-       
+          {user.role === "innovator" && (
+            <Link
+              href="/dashboard/innovator/projects"
+              className="rounded-md border px-3 py-2 text-sm hover:bg-accent"
+            >
+              My Projects
+            </Link>
+          )}
           <UserDropdown user={user} />
         </div>
       </div>
