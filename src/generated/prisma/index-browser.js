@@ -167,6 +167,60 @@ exports.Prisma.VerificationScalarFieldEnum = {
   updatedAt: 'updatedAt'
 };
 
+exports.Prisma.ProjectScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  description: 'description',
+  location: 'location',
+  sector: 'sector',
+  status: 'status',
+  capacityMW: 'capacityMW',
+  estimatedLifetimeYears: 'estimatedLifetimeYears',
+  estimatedCostUSD: 'estimatedCostUSD',
+  fundingNeededUSD: 'fundingNeededUSD',
+  operationalCostUSD: 'operationalCostUSD',
+  expectedROI: 'expectedROI',
+  paybackPeriodYears: 'paybackPeriodYears',
+  carbonOffsetTonnesPerYear: 'carbonOffsetTonnesPerYear',
+  renewablePercentage: 'renewablePercentage',
+  landUseHectares: 'landUseHectares',
+  waterUsageCubicMeters: 'waterUsageCubicMeters',
+  communityImpactScore: 'communityImpactScore',
+  technologyType: 'technologyType',
+  efficiencyPercentage: 'efficiencyPercentage',
+  gridConnectivity: 'gridConnectivity',
+  storageIncluded: 'storageIncluded',
+  averageUptimePercentage: 'averageUptimePercentage',
+  regulatoryApproval: 'regulatoryApproval',
+  riskLevel: 'riskLevel',
+  climateResilienceScore: 'climateResilienceScore',
+  legalDisputes: 'legalDisputes',
+  ownerId: 'ownerId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.ProposalScalarFieldEnum = {
+  id: 'id',
+  projectId: 'projectId',
+  aiScore: 'aiScore',
+  financialScore: 'financialScore',
+  sustainabilityScore: 'sustainabilityScore',
+  riskScore: 'riskScore',
+  summary: 'summary',
+  report: 'report',
+  documentUrl: 'documentUrl',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.InterestScalarFieldEnum = {
+  id: 'id',
+  investorId: 'investorId',
+  projectId: 'projectId',
+  createdAt: 'createdAt'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -181,13 +235,26 @@ exports.Prisma.NullsOrder = {
   first: 'first',
   last: 'last'
 };
+exports.Role = exports.$Enums.Role = {
+  innovator: 'innovator',
+  investor: 'investor',
+  admin: 'admin'
+};
 
+exports.ProjectStatus = exports.$Enums.ProjectStatus = {
+  PENDING: 'PENDING',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED'
+};
 
 exports.Prisma.ModelName = {
   User: 'User',
   Session: 'Session',
   Account: 'Account',
-  Verification: 'Verification'
+  Verification: 'Verification',
+  Project: 'Project',
+  Proposal: 'Proposal',
+  Interest: 'Interest'
 };
 
 /**

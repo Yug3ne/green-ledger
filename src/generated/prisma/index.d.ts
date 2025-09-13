@@ -33,6 +33,52 @@ export type Account = $Result.DefaultSelection<Prisma.$AccountPayload>
  * 
  */
 export type Verification = $Result.DefaultSelection<Prisma.$VerificationPayload>
+/**
+ * Model Project
+ * 
+ */
+export type Project = $Result.DefaultSelection<Prisma.$ProjectPayload>
+/**
+ * Model Proposal
+ * 
+ */
+export type Proposal = $Result.DefaultSelection<Prisma.$ProposalPayload>
+/**
+ * Model Interest
+ * 
+ */
+export type Interest = $Result.DefaultSelection<Prisma.$InterestPayload>
+
+/**
+ * Enums
+ */
+export namespace $Enums {
+  export const Role: {
+  innovator: 'innovator',
+  investor: 'investor',
+  admin: 'admin'
+};
+
+export type Role = (typeof Role)[keyof typeof Role]
+
+
+export const ProjectStatus: {
+  PENDING: 'PENDING',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED'
+};
+
+export type ProjectStatus = (typeof ProjectStatus)[keyof typeof ProjectStatus]
+
+}
+
+export type Role = $Enums.Role
+
+export const Role: typeof $Enums.Role
+
+export type ProjectStatus = $Enums.ProjectStatus
+
+export const ProjectStatus: typeof $Enums.ProjectStatus
 
 /**
  * ##  Prisma Client ʲˢ
@@ -191,6 +237,36 @@ export class PrismaClient<
     * ```
     */
   get verification(): Prisma.VerificationDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.project`: Exposes CRUD operations for the **Project** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Projects
+    * const projects = await prisma.project.findMany()
+    * ```
+    */
+  get project(): Prisma.ProjectDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.proposal`: Exposes CRUD operations for the **Proposal** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Proposals
+    * const proposals = await prisma.proposal.findMany()
+    * ```
+    */
+  get proposal(): Prisma.ProposalDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.interest`: Exposes CRUD operations for the **Interest** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Interests
+    * const interests = await prisma.interest.findMany()
+    * ```
+    */
+  get interest(): Prisma.InterestDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -634,7 +710,10 @@ export namespace Prisma {
     User: 'User',
     Session: 'Session',
     Account: 'Account',
-    Verification: 'Verification'
+    Verification: 'Verification',
+    Project: 'Project',
+    Proposal: 'Proposal',
+    Interest: 'Interest'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -653,7 +732,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "session" | "account" | "verification"
+      modelProps: "user" | "session" | "account" | "verification" | "project" | "proposal" | "interest"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -953,6 +1032,228 @@ export namespace Prisma {
           }
         }
       }
+      Project: {
+        payload: Prisma.$ProjectPayload<ExtArgs>
+        fields: Prisma.ProjectFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.ProjectFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProjectPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.ProjectFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProjectPayload>
+          }
+          findFirst: {
+            args: Prisma.ProjectFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProjectPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.ProjectFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProjectPayload>
+          }
+          findMany: {
+            args: Prisma.ProjectFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProjectPayload>[]
+          }
+          create: {
+            args: Prisma.ProjectCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProjectPayload>
+          }
+          createMany: {
+            args: Prisma.ProjectCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.ProjectCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProjectPayload>[]
+          }
+          delete: {
+            args: Prisma.ProjectDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProjectPayload>
+          }
+          update: {
+            args: Prisma.ProjectUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProjectPayload>
+          }
+          deleteMany: {
+            args: Prisma.ProjectDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.ProjectUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.ProjectUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProjectPayload>[]
+          }
+          upsert: {
+            args: Prisma.ProjectUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProjectPayload>
+          }
+          aggregate: {
+            args: Prisma.ProjectAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateProject>
+          }
+          groupBy: {
+            args: Prisma.ProjectGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ProjectGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.ProjectCountArgs<ExtArgs>
+            result: $Utils.Optional<ProjectCountAggregateOutputType> | number
+          }
+        }
+      }
+      Proposal: {
+        payload: Prisma.$ProposalPayload<ExtArgs>
+        fields: Prisma.ProposalFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.ProposalFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProposalPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.ProposalFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProposalPayload>
+          }
+          findFirst: {
+            args: Prisma.ProposalFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProposalPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.ProposalFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProposalPayload>
+          }
+          findMany: {
+            args: Prisma.ProposalFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProposalPayload>[]
+          }
+          create: {
+            args: Prisma.ProposalCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProposalPayload>
+          }
+          createMany: {
+            args: Prisma.ProposalCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.ProposalCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProposalPayload>[]
+          }
+          delete: {
+            args: Prisma.ProposalDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProposalPayload>
+          }
+          update: {
+            args: Prisma.ProposalUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProposalPayload>
+          }
+          deleteMany: {
+            args: Prisma.ProposalDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.ProposalUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.ProposalUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProposalPayload>[]
+          }
+          upsert: {
+            args: Prisma.ProposalUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProposalPayload>
+          }
+          aggregate: {
+            args: Prisma.ProposalAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateProposal>
+          }
+          groupBy: {
+            args: Prisma.ProposalGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ProposalGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.ProposalCountArgs<ExtArgs>
+            result: $Utils.Optional<ProposalCountAggregateOutputType> | number
+          }
+        }
+      }
+      Interest: {
+        payload: Prisma.$InterestPayload<ExtArgs>
+        fields: Prisma.InterestFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.InterestFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InterestPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.InterestFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InterestPayload>
+          }
+          findFirst: {
+            args: Prisma.InterestFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InterestPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.InterestFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InterestPayload>
+          }
+          findMany: {
+            args: Prisma.InterestFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InterestPayload>[]
+          }
+          create: {
+            args: Prisma.InterestCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InterestPayload>
+          }
+          createMany: {
+            args: Prisma.InterestCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.InterestCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InterestPayload>[]
+          }
+          delete: {
+            args: Prisma.InterestDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InterestPayload>
+          }
+          update: {
+            args: Prisma.InterestUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InterestPayload>
+          }
+          deleteMany: {
+            args: Prisma.InterestDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.InterestUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.InterestUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InterestPayload>[]
+          }
+          upsert: {
+            args: Prisma.InterestUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InterestPayload>
+          }
+          aggregate: {
+            args: Prisma.InterestAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateInterest>
+          }
+          groupBy: {
+            args: Prisma.InterestGroupByArgs<ExtArgs>
+            result: $Utils.Optional<InterestGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.InterestCountArgs<ExtArgs>
+            result: $Utils.Optional<InterestCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -1053,6 +1354,9 @@ export namespace Prisma {
     session?: SessionOmit
     account?: AccountOmit
     verification?: VerificationOmit
+    project?: ProjectOmit
+    proposal?: ProposalOmit
+    interest?: InterestOmit
   }
 
   /* Types for Logging */
@@ -1135,11 +1439,15 @@ export namespace Prisma {
   export type UserCountOutputType = {
     sessions: number
     accounts: number
+    projects: number
+    interests: number
   }
 
   export type UserCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     sessions?: boolean | UserCountOutputTypeCountSessionsArgs
     accounts?: boolean | UserCountOutputTypeCountAccountsArgs
+    projects?: boolean | UserCountOutputTypeCountProjectsArgs
+    interests?: boolean | UserCountOutputTypeCountInterestsArgs
   }
 
   // Custom InputTypes
@@ -1167,6 +1475,51 @@ export namespace Prisma {
     where?: AccountWhereInput
   }
 
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountProjectsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ProjectWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountInterestsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: InterestWhereInput
+  }
+
+
+  /**
+   * Count Type ProjectCountOutputType
+   */
+
+  export type ProjectCountOutputType = {
+    interests: number
+  }
+
+  export type ProjectCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    interests?: boolean | ProjectCountOutputTypeCountInterestsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * ProjectCountOutputType without action
+   */
+  export type ProjectCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProjectCountOutputType
+     */
+    select?: ProjectCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * ProjectCountOutputType without action
+   */
+  export type ProjectCountOutputTypeCountInterestsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: InterestWhereInput
+  }
+
 
   /**
    * Models
@@ -1187,7 +1540,7 @@ export namespace Prisma {
     name: string | null
     email: string | null
     emailVerified: boolean | null
-    role: string | null
+    role: $Enums.Role | null
     image: string | null
     createdAt: Date | null
     updatedAt: Date | null
@@ -1198,7 +1551,7 @@ export namespace Prisma {
     name: string | null
     email: string | null
     emailVerified: boolean | null
-    role: string | null
+    role: $Enums.Role | null
     image: string | null
     createdAt: Date | null
     updatedAt: Date | null
@@ -1328,7 +1681,7 @@ export namespace Prisma {
     name: string
     email: string
     emailVerified: boolean
-    role: string | null
+    role: $Enums.Role | null
     image: string | null
     createdAt: Date
     updatedAt: Date
@@ -1362,6 +1715,8 @@ export namespace Prisma {
     updatedAt?: boolean
     sessions?: boolean | User$sessionsArgs<ExtArgs>
     accounts?: boolean | User$accountsArgs<ExtArgs>
+    projects?: boolean | User$projectsArgs<ExtArgs>
+    interests?: boolean | User$interestsArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["user"]>
 
@@ -1402,6 +1757,8 @@ export namespace Prisma {
   export type UserInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     sessions?: boolean | User$sessionsArgs<ExtArgs>
     accounts?: boolean | User$accountsArgs<ExtArgs>
+    projects?: boolean | User$projectsArgs<ExtArgs>
+    interests?: boolean | User$interestsArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type UserIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -1412,13 +1769,15 @@ export namespace Prisma {
     objects: {
       sessions: Prisma.$SessionPayload<ExtArgs>[]
       accounts: Prisma.$AccountPayload<ExtArgs>[]
+      projects: Prisma.$ProjectPayload<ExtArgs>[]
+      interests: Prisma.$InterestPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
       name: string
       email: string
       emailVerified: boolean
-      role: string | null
+      role: $Enums.Role | null
       image: string | null
       createdAt: Date
       updatedAt: Date
@@ -1818,6 +2177,8 @@ export namespace Prisma {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     sessions<T extends User$sessionsArgs<ExtArgs> = {}>(args?: Subset<T, User$sessionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     accounts<T extends User$accountsArgs<ExtArgs> = {}>(args?: Subset<T, User$accountsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    projects<T extends User$projectsArgs<ExtArgs> = {}>(args?: Subset<T, User$projectsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProjectPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    interests<T extends User$interestsArgs<ExtArgs> = {}>(args?: Subset<T, User$interestsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InterestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1851,7 +2212,7 @@ export namespace Prisma {
     readonly name: FieldRef<"User", 'String'>
     readonly email: FieldRef<"User", 'String'>
     readonly emailVerified: FieldRef<"User", 'Boolean'>
-    readonly role: FieldRef<"User", 'String'>
+    readonly role: FieldRef<"User", 'Role'>
     readonly image: FieldRef<"User", 'String'>
     readonly createdAt: FieldRef<"User", 'DateTime'>
     readonly updatedAt: FieldRef<"User", 'DateTime'>
@@ -2288,6 +2649,54 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: AccountScalarFieldEnum | AccountScalarFieldEnum[]
+  }
+
+  /**
+   * User.projects
+   */
+  export type User$projectsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Project
+     */
+    select?: ProjectSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Project
+     */
+    omit?: ProjectOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProjectInclude<ExtArgs> | null
+    where?: ProjectWhereInput
+    orderBy?: ProjectOrderByWithRelationInput | ProjectOrderByWithRelationInput[]
+    cursor?: ProjectWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ProjectScalarFieldEnum | ProjectScalarFieldEnum[]
+  }
+
+  /**
+   * User.interests
+   */
+  export type User$interestsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Interest
+     */
+    select?: InterestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Interest
+     */
+    omit?: InterestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InterestInclude<ExtArgs> | null
+    where?: InterestWhereInput
+    orderBy?: InterestOrderByWithRelationInput | InterestOrderByWithRelationInput[]
+    cursor?: InterestWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: InterestScalarFieldEnum | InterestScalarFieldEnum[]
   }
 
   /**
@@ -5577,6 +5986,3767 @@ export namespace Prisma {
 
 
   /**
+   * Model Project
+   */
+
+  export type AggregateProject = {
+    _count: ProjectCountAggregateOutputType | null
+    _avg: ProjectAvgAggregateOutputType | null
+    _sum: ProjectSumAggregateOutputType | null
+    _min: ProjectMinAggregateOutputType | null
+    _max: ProjectMaxAggregateOutputType | null
+  }
+
+  export type ProjectAvgAggregateOutputType = {
+    capacityMW: number | null
+    estimatedLifetimeYears: number | null
+    estimatedCostUSD: number | null
+    fundingNeededUSD: number | null
+    operationalCostUSD: number | null
+    expectedROI: number | null
+    paybackPeriodYears: number | null
+    carbonOffsetTonnesPerYear: number | null
+    renewablePercentage: number | null
+    landUseHectares: number | null
+    waterUsageCubicMeters: number | null
+    communityImpactScore: number | null
+    efficiencyPercentage: number | null
+    averageUptimePercentage: number | null
+    climateResilienceScore: number | null
+  }
+
+  export type ProjectSumAggregateOutputType = {
+    capacityMW: number | null
+    estimatedLifetimeYears: number | null
+    estimatedCostUSD: number | null
+    fundingNeededUSD: number | null
+    operationalCostUSD: number | null
+    expectedROI: number | null
+    paybackPeriodYears: number | null
+    carbonOffsetTonnesPerYear: number | null
+    renewablePercentage: number | null
+    landUseHectares: number | null
+    waterUsageCubicMeters: number | null
+    communityImpactScore: number | null
+    efficiencyPercentage: number | null
+    averageUptimePercentage: number | null
+    climateResilienceScore: number | null
+  }
+
+  export type ProjectMinAggregateOutputType = {
+    id: string | null
+    name: string | null
+    description: string | null
+    location: string | null
+    sector: string | null
+    status: $Enums.ProjectStatus | null
+    capacityMW: number | null
+    estimatedLifetimeYears: number | null
+    estimatedCostUSD: number | null
+    fundingNeededUSD: number | null
+    operationalCostUSD: number | null
+    expectedROI: number | null
+    paybackPeriodYears: number | null
+    carbonOffsetTonnesPerYear: number | null
+    renewablePercentage: number | null
+    landUseHectares: number | null
+    waterUsageCubicMeters: number | null
+    communityImpactScore: number | null
+    technologyType: string | null
+    efficiencyPercentage: number | null
+    gridConnectivity: boolean | null
+    storageIncluded: boolean | null
+    averageUptimePercentage: number | null
+    regulatoryApproval: boolean | null
+    riskLevel: string | null
+    climateResilienceScore: number | null
+    legalDisputes: boolean | null
+    ownerId: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type ProjectMaxAggregateOutputType = {
+    id: string | null
+    name: string | null
+    description: string | null
+    location: string | null
+    sector: string | null
+    status: $Enums.ProjectStatus | null
+    capacityMW: number | null
+    estimatedLifetimeYears: number | null
+    estimatedCostUSD: number | null
+    fundingNeededUSD: number | null
+    operationalCostUSD: number | null
+    expectedROI: number | null
+    paybackPeriodYears: number | null
+    carbonOffsetTonnesPerYear: number | null
+    renewablePercentage: number | null
+    landUseHectares: number | null
+    waterUsageCubicMeters: number | null
+    communityImpactScore: number | null
+    technologyType: string | null
+    efficiencyPercentage: number | null
+    gridConnectivity: boolean | null
+    storageIncluded: boolean | null
+    averageUptimePercentage: number | null
+    regulatoryApproval: boolean | null
+    riskLevel: string | null
+    climateResilienceScore: number | null
+    legalDisputes: boolean | null
+    ownerId: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type ProjectCountAggregateOutputType = {
+    id: number
+    name: number
+    description: number
+    location: number
+    sector: number
+    status: number
+    capacityMW: number
+    estimatedLifetimeYears: number
+    estimatedCostUSD: number
+    fundingNeededUSD: number
+    operationalCostUSD: number
+    expectedROI: number
+    paybackPeriodYears: number
+    carbonOffsetTonnesPerYear: number
+    renewablePercentage: number
+    landUseHectares: number
+    waterUsageCubicMeters: number
+    communityImpactScore: number
+    technologyType: number
+    efficiencyPercentage: number
+    gridConnectivity: number
+    storageIncluded: number
+    averageUptimePercentage: number
+    regulatoryApproval: number
+    riskLevel: number
+    climateResilienceScore: number
+    legalDisputes: number
+    ownerId: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type ProjectAvgAggregateInputType = {
+    capacityMW?: true
+    estimatedLifetimeYears?: true
+    estimatedCostUSD?: true
+    fundingNeededUSD?: true
+    operationalCostUSD?: true
+    expectedROI?: true
+    paybackPeriodYears?: true
+    carbonOffsetTonnesPerYear?: true
+    renewablePercentage?: true
+    landUseHectares?: true
+    waterUsageCubicMeters?: true
+    communityImpactScore?: true
+    efficiencyPercentage?: true
+    averageUptimePercentage?: true
+    climateResilienceScore?: true
+  }
+
+  export type ProjectSumAggregateInputType = {
+    capacityMW?: true
+    estimatedLifetimeYears?: true
+    estimatedCostUSD?: true
+    fundingNeededUSD?: true
+    operationalCostUSD?: true
+    expectedROI?: true
+    paybackPeriodYears?: true
+    carbonOffsetTonnesPerYear?: true
+    renewablePercentage?: true
+    landUseHectares?: true
+    waterUsageCubicMeters?: true
+    communityImpactScore?: true
+    efficiencyPercentage?: true
+    averageUptimePercentage?: true
+    climateResilienceScore?: true
+  }
+
+  export type ProjectMinAggregateInputType = {
+    id?: true
+    name?: true
+    description?: true
+    location?: true
+    sector?: true
+    status?: true
+    capacityMW?: true
+    estimatedLifetimeYears?: true
+    estimatedCostUSD?: true
+    fundingNeededUSD?: true
+    operationalCostUSD?: true
+    expectedROI?: true
+    paybackPeriodYears?: true
+    carbonOffsetTonnesPerYear?: true
+    renewablePercentage?: true
+    landUseHectares?: true
+    waterUsageCubicMeters?: true
+    communityImpactScore?: true
+    technologyType?: true
+    efficiencyPercentage?: true
+    gridConnectivity?: true
+    storageIncluded?: true
+    averageUptimePercentage?: true
+    regulatoryApproval?: true
+    riskLevel?: true
+    climateResilienceScore?: true
+    legalDisputes?: true
+    ownerId?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type ProjectMaxAggregateInputType = {
+    id?: true
+    name?: true
+    description?: true
+    location?: true
+    sector?: true
+    status?: true
+    capacityMW?: true
+    estimatedLifetimeYears?: true
+    estimatedCostUSD?: true
+    fundingNeededUSD?: true
+    operationalCostUSD?: true
+    expectedROI?: true
+    paybackPeriodYears?: true
+    carbonOffsetTonnesPerYear?: true
+    renewablePercentage?: true
+    landUseHectares?: true
+    waterUsageCubicMeters?: true
+    communityImpactScore?: true
+    technologyType?: true
+    efficiencyPercentage?: true
+    gridConnectivity?: true
+    storageIncluded?: true
+    averageUptimePercentage?: true
+    regulatoryApproval?: true
+    riskLevel?: true
+    climateResilienceScore?: true
+    legalDisputes?: true
+    ownerId?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type ProjectCountAggregateInputType = {
+    id?: true
+    name?: true
+    description?: true
+    location?: true
+    sector?: true
+    status?: true
+    capacityMW?: true
+    estimatedLifetimeYears?: true
+    estimatedCostUSD?: true
+    fundingNeededUSD?: true
+    operationalCostUSD?: true
+    expectedROI?: true
+    paybackPeriodYears?: true
+    carbonOffsetTonnesPerYear?: true
+    renewablePercentage?: true
+    landUseHectares?: true
+    waterUsageCubicMeters?: true
+    communityImpactScore?: true
+    technologyType?: true
+    efficiencyPercentage?: true
+    gridConnectivity?: true
+    storageIncluded?: true
+    averageUptimePercentage?: true
+    regulatoryApproval?: true
+    riskLevel?: true
+    climateResilienceScore?: true
+    legalDisputes?: true
+    ownerId?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type ProjectAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Project to aggregate.
+     */
+    where?: ProjectWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Projects to fetch.
+     */
+    orderBy?: ProjectOrderByWithRelationInput | ProjectOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: ProjectWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Projects from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Projects.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Projects
+    **/
+    _count?: true | ProjectCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: ProjectAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: ProjectSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: ProjectMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: ProjectMaxAggregateInputType
+  }
+
+  export type GetProjectAggregateType<T extends ProjectAggregateArgs> = {
+        [P in keyof T & keyof AggregateProject]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateProject[P]>
+      : GetScalarType<T[P], AggregateProject[P]>
+  }
+
+
+
+
+  export type ProjectGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ProjectWhereInput
+    orderBy?: ProjectOrderByWithAggregationInput | ProjectOrderByWithAggregationInput[]
+    by: ProjectScalarFieldEnum[] | ProjectScalarFieldEnum
+    having?: ProjectScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ProjectCountAggregateInputType | true
+    _avg?: ProjectAvgAggregateInputType
+    _sum?: ProjectSumAggregateInputType
+    _min?: ProjectMinAggregateInputType
+    _max?: ProjectMaxAggregateInputType
+  }
+
+  export type ProjectGroupByOutputType = {
+    id: string
+    name: string
+    description: string
+    location: string
+    sector: string
+    status: $Enums.ProjectStatus
+    capacityMW: number | null
+    estimatedLifetimeYears: number | null
+    estimatedCostUSD: number | null
+    fundingNeededUSD: number | null
+    operationalCostUSD: number | null
+    expectedROI: number | null
+    paybackPeriodYears: number | null
+    carbonOffsetTonnesPerYear: number | null
+    renewablePercentage: number | null
+    landUseHectares: number | null
+    waterUsageCubicMeters: number | null
+    communityImpactScore: number | null
+    technologyType: string | null
+    efficiencyPercentage: number | null
+    gridConnectivity: boolean | null
+    storageIncluded: boolean | null
+    averageUptimePercentage: number | null
+    regulatoryApproval: boolean | null
+    riskLevel: string | null
+    climateResilienceScore: number | null
+    legalDisputes: boolean | null
+    ownerId: string
+    createdAt: Date
+    updatedAt: Date
+    _count: ProjectCountAggregateOutputType | null
+    _avg: ProjectAvgAggregateOutputType | null
+    _sum: ProjectSumAggregateOutputType | null
+    _min: ProjectMinAggregateOutputType | null
+    _max: ProjectMaxAggregateOutputType | null
+  }
+
+  type GetProjectGroupByPayload<T extends ProjectGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ProjectGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ProjectGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ProjectGroupByOutputType[P]>
+            : GetScalarType<T[P], ProjectGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type ProjectSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    description?: boolean
+    location?: boolean
+    sector?: boolean
+    status?: boolean
+    capacityMW?: boolean
+    estimatedLifetimeYears?: boolean
+    estimatedCostUSD?: boolean
+    fundingNeededUSD?: boolean
+    operationalCostUSD?: boolean
+    expectedROI?: boolean
+    paybackPeriodYears?: boolean
+    carbonOffsetTonnesPerYear?: boolean
+    renewablePercentage?: boolean
+    landUseHectares?: boolean
+    waterUsageCubicMeters?: boolean
+    communityImpactScore?: boolean
+    technologyType?: boolean
+    efficiencyPercentage?: boolean
+    gridConnectivity?: boolean
+    storageIncluded?: boolean
+    averageUptimePercentage?: boolean
+    regulatoryApproval?: boolean
+    riskLevel?: boolean
+    climateResilienceScore?: boolean
+    legalDisputes?: boolean
+    ownerId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    owner?: boolean | UserDefaultArgs<ExtArgs>
+    proposal?: boolean | Project$proposalArgs<ExtArgs>
+    interests?: boolean | Project$interestsArgs<ExtArgs>
+    _count?: boolean | ProjectCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["project"]>
+
+  export type ProjectSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    description?: boolean
+    location?: boolean
+    sector?: boolean
+    status?: boolean
+    capacityMW?: boolean
+    estimatedLifetimeYears?: boolean
+    estimatedCostUSD?: boolean
+    fundingNeededUSD?: boolean
+    operationalCostUSD?: boolean
+    expectedROI?: boolean
+    paybackPeriodYears?: boolean
+    carbonOffsetTonnesPerYear?: boolean
+    renewablePercentage?: boolean
+    landUseHectares?: boolean
+    waterUsageCubicMeters?: boolean
+    communityImpactScore?: boolean
+    technologyType?: boolean
+    efficiencyPercentage?: boolean
+    gridConnectivity?: boolean
+    storageIncluded?: boolean
+    averageUptimePercentage?: boolean
+    regulatoryApproval?: boolean
+    riskLevel?: boolean
+    climateResilienceScore?: boolean
+    legalDisputes?: boolean
+    ownerId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    owner?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["project"]>
+
+  export type ProjectSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    description?: boolean
+    location?: boolean
+    sector?: boolean
+    status?: boolean
+    capacityMW?: boolean
+    estimatedLifetimeYears?: boolean
+    estimatedCostUSD?: boolean
+    fundingNeededUSD?: boolean
+    operationalCostUSD?: boolean
+    expectedROI?: boolean
+    paybackPeriodYears?: boolean
+    carbonOffsetTonnesPerYear?: boolean
+    renewablePercentage?: boolean
+    landUseHectares?: boolean
+    waterUsageCubicMeters?: boolean
+    communityImpactScore?: boolean
+    technologyType?: boolean
+    efficiencyPercentage?: boolean
+    gridConnectivity?: boolean
+    storageIncluded?: boolean
+    averageUptimePercentage?: boolean
+    regulatoryApproval?: boolean
+    riskLevel?: boolean
+    climateResilienceScore?: boolean
+    legalDisputes?: boolean
+    ownerId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    owner?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["project"]>
+
+  export type ProjectSelectScalar = {
+    id?: boolean
+    name?: boolean
+    description?: boolean
+    location?: boolean
+    sector?: boolean
+    status?: boolean
+    capacityMW?: boolean
+    estimatedLifetimeYears?: boolean
+    estimatedCostUSD?: boolean
+    fundingNeededUSD?: boolean
+    operationalCostUSD?: boolean
+    expectedROI?: boolean
+    paybackPeriodYears?: boolean
+    carbonOffsetTonnesPerYear?: boolean
+    renewablePercentage?: boolean
+    landUseHectares?: boolean
+    waterUsageCubicMeters?: boolean
+    communityImpactScore?: boolean
+    technologyType?: boolean
+    efficiencyPercentage?: boolean
+    gridConnectivity?: boolean
+    storageIncluded?: boolean
+    averageUptimePercentage?: boolean
+    regulatoryApproval?: boolean
+    riskLevel?: boolean
+    climateResilienceScore?: boolean
+    legalDisputes?: boolean
+    ownerId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type ProjectOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "description" | "location" | "sector" | "status" | "capacityMW" | "estimatedLifetimeYears" | "estimatedCostUSD" | "fundingNeededUSD" | "operationalCostUSD" | "expectedROI" | "paybackPeriodYears" | "carbonOffsetTonnesPerYear" | "renewablePercentage" | "landUseHectares" | "waterUsageCubicMeters" | "communityImpactScore" | "technologyType" | "efficiencyPercentage" | "gridConnectivity" | "storageIncluded" | "averageUptimePercentage" | "regulatoryApproval" | "riskLevel" | "climateResilienceScore" | "legalDisputes" | "ownerId" | "createdAt" | "updatedAt", ExtArgs["result"]["project"]>
+  export type ProjectInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    owner?: boolean | UserDefaultArgs<ExtArgs>
+    proposal?: boolean | Project$proposalArgs<ExtArgs>
+    interests?: boolean | Project$interestsArgs<ExtArgs>
+    _count?: boolean | ProjectCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type ProjectIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    owner?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type ProjectIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    owner?: boolean | UserDefaultArgs<ExtArgs>
+  }
+
+  export type $ProjectPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Project"
+    objects: {
+      owner: Prisma.$UserPayload<ExtArgs>
+      proposal: Prisma.$ProposalPayload<ExtArgs> | null
+      interests: Prisma.$InterestPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      name: string
+      description: string
+      location: string
+      sector: string
+      status: $Enums.ProjectStatus
+      capacityMW: number | null
+      estimatedLifetimeYears: number | null
+      estimatedCostUSD: number | null
+      fundingNeededUSD: number | null
+      operationalCostUSD: number | null
+      expectedROI: number | null
+      paybackPeriodYears: number | null
+      carbonOffsetTonnesPerYear: number | null
+      renewablePercentage: number | null
+      landUseHectares: number | null
+      waterUsageCubicMeters: number | null
+      communityImpactScore: number | null
+      technologyType: string | null
+      efficiencyPercentage: number | null
+      gridConnectivity: boolean | null
+      storageIncluded: boolean | null
+      averageUptimePercentage: number | null
+      regulatoryApproval: boolean | null
+      riskLevel: string | null
+      climateResilienceScore: number | null
+      legalDisputes: boolean | null
+      ownerId: string
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["project"]>
+    composites: {}
+  }
+
+  type ProjectGetPayload<S extends boolean | null | undefined | ProjectDefaultArgs> = $Result.GetResult<Prisma.$ProjectPayload, S>
+
+  type ProjectCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<ProjectFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: ProjectCountAggregateInputType | true
+    }
+
+  export interface ProjectDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Project'], meta: { name: 'Project' } }
+    /**
+     * Find zero or one Project that matches the filter.
+     * @param {ProjectFindUniqueArgs} args - Arguments to find a Project
+     * @example
+     * // Get one Project
+     * const project = await prisma.project.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends ProjectFindUniqueArgs>(args: SelectSubset<T, ProjectFindUniqueArgs<ExtArgs>>): Prisma__ProjectClient<$Result.GetResult<Prisma.$ProjectPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Project that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {ProjectFindUniqueOrThrowArgs} args - Arguments to find a Project
+     * @example
+     * // Get one Project
+     * const project = await prisma.project.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends ProjectFindUniqueOrThrowArgs>(args: SelectSubset<T, ProjectFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ProjectClient<$Result.GetResult<Prisma.$ProjectPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Project that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProjectFindFirstArgs} args - Arguments to find a Project
+     * @example
+     * // Get one Project
+     * const project = await prisma.project.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends ProjectFindFirstArgs>(args?: SelectSubset<T, ProjectFindFirstArgs<ExtArgs>>): Prisma__ProjectClient<$Result.GetResult<Prisma.$ProjectPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Project that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProjectFindFirstOrThrowArgs} args - Arguments to find a Project
+     * @example
+     * // Get one Project
+     * const project = await prisma.project.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends ProjectFindFirstOrThrowArgs>(args?: SelectSubset<T, ProjectFindFirstOrThrowArgs<ExtArgs>>): Prisma__ProjectClient<$Result.GetResult<Prisma.$ProjectPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Projects that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProjectFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Projects
+     * const projects = await prisma.project.findMany()
+     * 
+     * // Get first 10 Projects
+     * const projects = await prisma.project.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const projectWithIdOnly = await prisma.project.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends ProjectFindManyArgs>(args?: SelectSubset<T, ProjectFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProjectPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Project.
+     * @param {ProjectCreateArgs} args - Arguments to create a Project.
+     * @example
+     * // Create one Project
+     * const Project = await prisma.project.create({
+     *   data: {
+     *     // ... data to create a Project
+     *   }
+     * })
+     * 
+     */
+    create<T extends ProjectCreateArgs>(args: SelectSubset<T, ProjectCreateArgs<ExtArgs>>): Prisma__ProjectClient<$Result.GetResult<Prisma.$ProjectPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Projects.
+     * @param {ProjectCreateManyArgs} args - Arguments to create many Projects.
+     * @example
+     * // Create many Projects
+     * const project = await prisma.project.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends ProjectCreateManyArgs>(args?: SelectSubset<T, ProjectCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Projects and returns the data saved in the database.
+     * @param {ProjectCreateManyAndReturnArgs} args - Arguments to create many Projects.
+     * @example
+     * // Create many Projects
+     * const project = await prisma.project.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Projects and only return the `id`
+     * const projectWithIdOnly = await prisma.project.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends ProjectCreateManyAndReturnArgs>(args?: SelectSubset<T, ProjectCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProjectPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a Project.
+     * @param {ProjectDeleteArgs} args - Arguments to delete one Project.
+     * @example
+     * // Delete one Project
+     * const Project = await prisma.project.delete({
+     *   where: {
+     *     // ... filter to delete one Project
+     *   }
+     * })
+     * 
+     */
+    delete<T extends ProjectDeleteArgs>(args: SelectSubset<T, ProjectDeleteArgs<ExtArgs>>): Prisma__ProjectClient<$Result.GetResult<Prisma.$ProjectPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Project.
+     * @param {ProjectUpdateArgs} args - Arguments to update one Project.
+     * @example
+     * // Update one Project
+     * const project = await prisma.project.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends ProjectUpdateArgs>(args: SelectSubset<T, ProjectUpdateArgs<ExtArgs>>): Prisma__ProjectClient<$Result.GetResult<Prisma.$ProjectPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Projects.
+     * @param {ProjectDeleteManyArgs} args - Arguments to filter Projects to delete.
+     * @example
+     * // Delete a few Projects
+     * const { count } = await prisma.project.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends ProjectDeleteManyArgs>(args?: SelectSubset<T, ProjectDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Projects.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProjectUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Projects
+     * const project = await prisma.project.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends ProjectUpdateManyArgs>(args: SelectSubset<T, ProjectUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Projects and returns the data updated in the database.
+     * @param {ProjectUpdateManyAndReturnArgs} args - Arguments to update many Projects.
+     * @example
+     * // Update many Projects
+     * const project = await prisma.project.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more Projects and only return the `id`
+     * const projectWithIdOnly = await prisma.project.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends ProjectUpdateManyAndReturnArgs>(args: SelectSubset<T, ProjectUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProjectPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one Project.
+     * @param {ProjectUpsertArgs} args - Arguments to update or create a Project.
+     * @example
+     * // Update or create a Project
+     * const project = await prisma.project.upsert({
+     *   create: {
+     *     // ... data to create a Project
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Project we want to update
+     *   }
+     * })
+     */
+    upsert<T extends ProjectUpsertArgs>(args: SelectSubset<T, ProjectUpsertArgs<ExtArgs>>): Prisma__ProjectClient<$Result.GetResult<Prisma.$ProjectPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Projects.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProjectCountArgs} args - Arguments to filter Projects to count.
+     * @example
+     * // Count the number of Projects
+     * const count = await prisma.project.count({
+     *   where: {
+     *     // ... the filter for the Projects we want to count
+     *   }
+     * })
+    **/
+    count<T extends ProjectCountArgs>(
+      args?: Subset<T, ProjectCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ProjectCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Project.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProjectAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ProjectAggregateArgs>(args: Subset<T, ProjectAggregateArgs>): Prisma.PrismaPromise<GetProjectAggregateType<T>>
+
+    /**
+     * Group by Project.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProjectGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends ProjectGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: ProjectGroupByArgs['orderBy'] }
+        : { orderBy?: ProjectGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, ProjectGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetProjectGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Project model
+   */
+  readonly fields: ProjectFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Project.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__ProjectClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    owner<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    proposal<T extends Project$proposalArgs<ExtArgs> = {}>(args?: Subset<T, Project$proposalArgs<ExtArgs>>): Prisma__ProposalClient<$Result.GetResult<Prisma.$ProposalPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    interests<T extends Project$interestsArgs<ExtArgs> = {}>(args?: Subset<T, Project$interestsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InterestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Project model
+   */
+  interface ProjectFieldRefs {
+    readonly id: FieldRef<"Project", 'String'>
+    readonly name: FieldRef<"Project", 'String'>
+    readonly description: FieldRef<"Project", 'String'>
+    readonly location: FieldRef<"Project", 'String'>
+    readonly sector: FieldRef<"Project", 'String'>
+    readonly status: FieldRef<"Project", 'ProjectStatus'>
+    readonly capacityMW: FieldRef<"Project", 'Float'>
+    readonly estimatedLifetimeYears: FieldRef<"Project", 'Int'>
+    readonly estimatedCostUSD: FieldRef<"Project", 'Float'>
+    readonly fundingNeededUSD: FieldRef<"Project", 'Float'>
+    readonly operationalCostUSD: FieldRef<"Project", 'Float'>
+    readonly expectedROI: FieldRef<"Project", 'Float'>
+    readonly paybackPeriodYears: FieldRef<"Project", 'Int'>
+    readonly carbonOffsetTonnesPerYear: FieldRef<"Project", 'Float'>
+    readonly renewablePercentage: FieldRef<"Project", 'Float'>
+    readonly landUseHectares: FieldRef<"Project", 'Float'>
+    readonly waterUsageCubicMeters: FieldRef<"Project", 'Float'>
+    readonly communityImpactScore: FieldRef<"Project", 'Int'>
+    readonly technologyType: FieldRef<"Project", 'String'>
+    readonly efficiencyPercentage: FieldRef<"Project", 'Float'>
+    readonly gridConnectivity: FieldRef<"Project", 'Boolean'>
+    readonly storageIncluded: FieldRef<"Project", 'Boolean'>
+    readonly averageUptimePercentage: FieldRef<"Project", 'Float'>
+    readonly regulatoryApproval: FieldRef<"Project", 'Boolean'>
+    readonly riskLevel: FieldRef<"Project", 'String'>
+    readonly climateResilienceScore: FieldRef<"Project", 'Int'>
+    readonly legalDisputes: FieldRef<"Project", 'Boolean'>
+    readonly ownerId: FieldRef<"Project", 'String'>
+    readonly createdAt: FieldRef<"Project", 'DateTime'>
+    readonly updatedAt: FieldRef<"Project", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Project findUnique
+   */
+  export type ProjectFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Project
+     */
+    select?: ProjectSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Project
+     */
+    omit?: ProjectOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProjectInclude<ExtArgs> | null
+    /**
+     * Filter, which Project to fetch.
+     */
+    where: ProjectWhereUniqueInput
+  }
+
+  /**
+   * Project findUniqueOrThrow
+   */
+  export type ProjectFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Project
+     */
+    select?: ProjectSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Project
+     */
+    omit?: ProjectOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProjectInclude<ExtArgs> | null
+    /**
+     * Filter, which Project to fetch.
+     */
+    where: ProjectWhereUniqueInput
+  }
+
+  /**
+   * Project findFirst
+   */
+  export type ProjectFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Project
+     */
+    select?: ProjectSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Project
+     */
+    omit?: ProjectOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProjectInclude<ExtArgs> | null
+    /**
+     * Filter, which Project to fetch.
+     */
+    where?: ProjectWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Projects to fetch.
+     */
+    orderBy?: ProjectOrderByWithRelationInput | ProjectOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Projects.
+     */
+    cursor?: ProjectWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Projects from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Projects.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Projects.
+     */
+    distinct?: ProjectScalarFieldEnum | ProjectScalarFieldEnum[]
+  }
+
+  /**
+   * Project findFirstOrThrow
+   */
+  export type ProjectFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Project
+     */
+    select?: ProjectSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Project
+     */
+    omit?: ProjectOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProjectInclude<ExtArgs> | null
+    /**
+     * Filter, which Project to fetch.
+     */
+    where?: ProjectWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Projects to fetch.
+     */
+    orderBy?: ProjectOrderByWithRelationInput | ProjectOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Projects.
+     */
+    cursor?: ProjectWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Projects from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Projects.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Projects.
+     */
+    distinct?: ProjectScalarFieldEnum | ProjectScalarFieldEnum[]
+  }
+
+  /**
+   * Project findMany
+   */
+  export type ProjectFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Project
+     */
+    select?: ProjectSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Project
+     */
+    omit?: ProjectOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProjectInclude<ExtArgs> | null
+    /**
+     * Filter, which Projects to fetch.
+     */
+    where?: ProjectWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Projects to fetch.
+     */
+    orderBy?: ProjectOrderByWithRelationInput | ProjectOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Projects.
+     */
+    cursor?: ProjectWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Projects from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Projects.
+     */
+    skip?: number
+    distinct?: ProjectScalarFieldEnum | ProjectScalarFieldEnum[]
+  }
+
+  /**
+   * Project create
+   */
+  export type ProjectCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Project
+     */
+    select?: ProjectSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Project
+     */
+    omit?: ProjectOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProjectInclude<ExtArgs> | null
+    /**
+     * The data needed to create a Project.
+     */
+    data: XOR<ProjectCreateInput, ProjectUncheckedCreateInput>
+  }
+
+  /**
+   * Project createMany
+   */
+  export type ProjectCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Projects.
+     */
+    data: ProjectCreateManyInput | ProjectCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Project createManyAndReturn
+   */
+  export type ProjectCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Project
+     */
+    select?: ProjectSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Project
+     */
+    omit?: ProjectOmit<ExtArgs> | null
+    /**
+     * The data used to create many Projects.
+     */
+    data: ProjectCreateManyInput | ProjectCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProjectIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Project update
+   */
+  export type ProjectUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Project
+     */
+    select?: ProjectSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Project
+     */
+    omit?: ProjectOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProjectInclude<ExtArgs> | null
+    /**
+     * The data needed to update a Project.
+     */
+    data: XOR<ProjectUpdateInput, ProjectUncheckedUpdateInput>
+    /**
+     * Choose, which Project to update.
+     */
+    where: ProjectWhereUniqueInput
+  }
+
+  /**
+   * Project updateMany
+   */
+  export type ProjectUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Projects.
+     */
+    data: XOR<ProjectUpdateManyMutationInput, ProjectUncheckedUpdateManyInput>
+    /**
+     * Filter which Projects to update
+     */
+    where?: ProjectWhereInput
+    /**
+     * Limit how many Projects to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Project updateManyAndReturn
+   */
+  export type ProjectUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Project
+     */
+    select?: ProjectSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Project
+     */
+    omit?: ProjectOmit<ExtArgs> | null
+    /**
+     * The data used to update Projects.
+     */
+    data: XOR<ProjectUpdateManyMutationInput, ProjectUncheckedUpdateManyInput>
+    /**
+     * Filter which Projects to update
+     */
+    where?: ProjectWhereInput
+    /**
+     * Limit how many Projects to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProjectIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Project upsert
+   */
+  export type ProjectUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Project
+     */
+    select?: ProjectSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Project
+     */
+    omit?: ProjectOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProjectInclude<ExtArgs> | null
+    /**
+     * The filter to search for the Project to update in case it exists.
+     */
+    where: ProjectWhereUniqueInput
+    /**
+     * In case the Project found by the `where` argument doesn't exist, create a new Project with this data.
+     */
+    create: XOR<ProjectCreateInput, ProjectUncheckedCreateInput>
+    /**
+     * In case the Project was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ProjectUpdateInput, ProjectUncheckedUpdateInput>
+  }
+
+  /**
+   * Project delete
+   */
+  export type ProjectDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Project
+     */
+    select?: ProjectSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Project
+     */
+    omit?: ProjectOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProjectInclude<ExtArgs> | null
+    /**
+     * Filter which Project to delete.
+     */
+    where: ProjectWhereUniqueInput
+  }
+
+  /**
+   * Project deleteMany
+   */
+  export type ProjectDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Projects to delete
+     */
+    where?: ProjectWhereInput
+    /**
+     * Limit how many Projects to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * Project.proposal
+   */
+  export type Project$proposalArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Proposal
+     */
+    select?: ProposalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Proposal
+     */
+    omit?: ProposalOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProposalInclude<ExtArgs> | null
+    where?: ProposalWhereInput
+  }
+
+  /**
+   * Project.interests
+   */
+  export type Project$interestsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Interest
+     */
+    select?: InterestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Interest
+     */
+    omit?: InterestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InterestInclude<ExtArgs> | null
+    where?: InterestWhereInput
+    orderBy?: InterestOrderByWithRelationInput | InterestOrderByWithRelationInput[]
+    cursor?: InterestWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: InterestScalarFieldEnum | InterestScalarFieldEnum[]
+  }
+
+  /**
+   * Project without action
+   */
+  export type ProjectDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Project
+     */
+    select?: ProjectSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Project
+     */
+    omit?: ProjectOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProjectInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model Proposal
+   */
+
+  export type AggregateProposal = {
+    _count: ProposalCountAggregateOutputType | null
+    _avg: ProposalAvgAggregateOutputType | null
+    _sum: ProposalSumAggregateOutputType | null
+    _min: ProposalMinAggregateOutputType | null
+    _max: ProposalMaxAggregateOutputType | null
+  }
+
+  export type ProposalAvgAggregateOutputType = {
+    aiScore: number | null
+    financialScore: number | null
+    sustainabilityScore: number | null
+    riskScore: number | null
+  }
+
+  export type ProposalSumAggregateOutputType = {
+    aiScore: number | null
+    financialScore: number | null
+    sustainabilityScore: number | null
+    riskScore: number | null
+  }
+
+  export type ProposalMinAggregateOutputType = {
+    id: string | null
+    projectId: string | null
+    aiScore: number | null
+    financialScore: number | null
+    sustainabilityScore: number | null
+    riskScore: number | null
+    summary: string | null
+    report: string | null
+    documentUrl: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type ProposalMaxAggregateOutputType = {
+    id: string | null
+    projectId: string | null
+    aiScore: number | null
+    financialScore: number | null
+    sustainabilityScore: number | null
+    riskScore: number | null
+    summary: string | null
+    report: string | null
+    documentUrl: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type ProposalCountAggregateOutputType = {
+    id: number
+    projectId: number
+    aiScore: number
+    financialScore: number
+    sustainabilityScore: number
+    riskScore: number
+    summary: number
+    report: number
+    documentUrl: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type ProposalAvgAggregateInputType = {
+    aiScore?: true
+    financialScore?: true
+    sustainabilityScore?: true
+    riskScore?: true
+  }
+
+  export type ProposalSumAggregateInputType = {
+    aiScore?: true
+    financialScore?: true
+    sustainabilityScore?: true
+    riskScore?: true
+  }
+
+  export type ProposalMinAggregateInputType = {
+    id?: true
+    projectId?: true
+    aiScore?: true
+    financialScore?: true
+    sustainabilityScore?: true
+    riskScore?: true
+    summary?: true
+    report?: true
+    documentUrl?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type ProposalMaxAggregateInputType = {
+    id?: true
+    projectId?: true
+    aiScore?: true
+    financialScore?: true
+    sustainabilityScore?: true
+    riskScore?: true
+    summary?: true
+    report?: true
+    documentUrl?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type ProposalCountAggregateInputType = {
+    id?: true
+    projectId?: true
+    aiScore?: true
+    financialScore?: true
+    sustainabilityScore?: true
+    riskScore?: true
+    summary?: true
+    report?: true
+    documentUrl?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type ProposalAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Proposal to aggregate.
+     */
+    where?: ProposalWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Proposals to fetch.
+     */
+    orderBy?: ProposalOrderByWithRelationInput | ProposalOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: ProposalWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Proposals from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Proposals.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Proposals
+    **/
+    _count?: true | ProposalCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: ProposalAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: ProposalSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: ProposalMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: ProposalMaxAggregateInputType
+  }
+
+  export type GetProposalAggregateType<T extends ProposalAggregateArgs> = {
+        [P in keyof T & keyof AggregateProposal]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateProposal[P]>
+      : GetScalarType<T[P], AggregateProposal[P]>
+  }
+
+
+
+
+  export type ProposalGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ProposalWhereInput
+    orderBy?: ProposalOrderByWithAggregationInput | ProposalOrderByWithAggregationInput[]
+    by: ProposalScalarFieldEnum[] | ProposalScalarFieldEnum
+    having?: ProposalScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ProposalCountAggregateInputType | true
+    _avg?: ProposalAvgAggregateInputType
+    _sum?: ProposalSumAggregateInputType
+    _min?: ProposalMinAggregateInputType
+    _max?: ProposalMaxAggregateInputType
+  }
+
+  export type ProposalGroupByOutputType = {
+    id: string
+    projectId: string
+    aiScore: number
+    financialScore: number | null
+    sustainabilityScore: number | null
+    riskScore: number | null
+    summary: string
+    report: string
+    documentUrl: string | null
+    createdAt: Date
+    updatedAt: Date
+    _count: ProposalCountAggregateOutputType | null
+    _avg: ProposalAvgAggregateOutputType | null
+    _sum: ProposalSumAggregateOutputType | null
+    _min: ProposalMinAggregateOutputType | null
+    _max: ProposalMaxAggregateOutputType | null
+  }
+
+  type GetProposalGroupByPayload<T extends ProposalGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ProposalGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ProposalGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ProposalGroupByOutputType[P]>
+            : GetScalarType<T[P], ProposalGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type ProposalSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    projectId?: boolean
+    aiScore?: boolean
+    financialScore?: boolean
+    sustainabilityScore?: boolean
+    riskScore?: boolean
+    summary?: boolean
+    report?: boolean
+    documentUrl?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    project?: boolean | ProjectDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["proposal"]>
+
+  export type ProposalSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    projectId?: boolean
+    aiScore?: boolean
+    financialScore?: boolean
+    sustainabilityScore?: boolean
+    riskScore?: boolean
+    summary?: boolean
+    report?: boolean
+    documentUrl?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    project?: boolean | ProjectDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["proposal"]>
+
+  export type ProposalSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    projectId?: boolean
+    aiScore?: boolean
+    financialScore?: boolean
+    sustainabilityScore?: boolean
+    riskScore?: boolean
+    summary?: boolean
+    report?: boolean
+    documentUrl?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    project?: boolean | ProjectDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["proposal"]>
+
+  export type ProposalSelectScalar = {
+    id?: boolean
+    projectId?: boolean
+    aiScore?: boolean
+    financialScore?: boolean
+    sustainabilityScore?: boolean
+    riskScore?: boolean
+    summary?: boolean
+    report?: boolean
+    documentUrl?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type ProposalOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "projectId" | "aiScore" | "financialScore" | "sustainabilityScore" | "riskScore" | "summary" | "report" | "documentUrl" | "createdAt" | "updatedAt", ExtArgs["result"]["proposal"]>
+  export type ProposalInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    project?: boolean | ProjectDefaultArgs<ExtArgs>
+  }
+  export type ProposalIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    project?: boolean | ProjectDefaultArgs<ExtArgs>
+  }
+  export type ProposalIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    project?: boolean | ProjectDefaultArgs<ExtArgs>
+  }
+
+  export type $ProposalPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Proposal"
+    objects: {
+      project: Prisma.$ProjectPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      projectId: string
+      aiScore: number
+      financialScore: number | null
+      sustainabilityScore: number | null
+      riskScore: number | null
+      summary: string
+      report: string
+      documentUrl: string | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["proposal"]>
+    composites: {}
+  }
+
+  type ProposalGetPayload<S extends boolean | null | undefined | ProposalDefaultArgs> = $Result.GetResult<Prisma.$ProposalPayload, S>
+
+  type ProposalCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<ProposalFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: ProposalCountAggregateInputType | true
+    }
+
+  export interface ProposalDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Proposal'], meta: { name: 'Proposal' } }
+    /**
+     * Find zero or one Proposal that matches the filter.
+     * @param {ProposalFindUniqueArgs} args - Arguments to find a Proposal
+     * @example
+     * // Get one Proposal
+     * const proposal = await prisma.proposal.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends ProposalFindUniqueArgs>(args: SelectSubset<T, ProposalFindUniqueArgs<ExtArgs>>): Prisma__ProposalClient<$Result.GetResult<Prisma.$ProposalPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Proposal that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {ProposalFindUniqueOrThrowArgs} args - Arguments to find a Proposal
+     * @example
+     * // Get one Proposal
+     * const proposal = await prisma.proposal.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends ProposalFindUniqueOrThrowArgs>(args: SelectSubset<T, ProposalFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ProposalClient<$Result.GetResult<Prisma.$ProposalPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Proposal that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProposalFindFirstArgs} args - Arguments to find a Proposal
+     * @example
+     * // Get one Proposal
+     * const proposal = await prisma.proposal.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends ProposalFindFirstArgs>(args?: SelectSubset<T, ProposalFindFirstArgs<ExtArgs>>): Prisma__ProposalClient<$Result.GetResult<Prisma.$ProposalPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Proposal that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProposalFindFirstOrThrowArgs} args - Arguments to find a Proposal
+     * @example
+     * // Get one Proposal
+     * const proposal = await prisma.proposal.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends ProposalFindFirstOrThrowArgs>(args?: SelectSubset<T, ProposalFindFirstOrThrowArgs<ExtArgs>>): Prisma__ProposalClient<$Result.GetResult<Prisma.$ProposalPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Proposals that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProposalFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Proposals
+     * const proposals = await prisma.proposal.findMany()
+     * 
+     * // Get first 10 Proposals
+     * const proposals = await prisma.proposal.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const proposalWithIdOnly = await prisma.proposal.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends ProposalFindManyArgs>(args?: SelectSubset<T, ProposalFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProposalPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Proposal.
+     * @param {ProposalCreateArgs} args - Arguments to create a Proposal.
+     * @example
+     * // Create one Proposal
+     * const Proposal = await prisma.proposal.create({
+     *   data: {
+     *     // ... data to create a Proposal
+     *   }
+     * })
+     * 
+     */
+    create<T extends ProposalCreateArgs>(args: SelectSubset<T, ProposalCreateArgs<ExtArgs>>): Prisma__ProposalClient<$Result.GetResult<Prisma.$ProposalPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Proposals.
+     * @param {ProposalCreateManyArgs} args - Arguments to create many Proposals.
+     * @example
+     * // Create many Proposals
+     * const proposal = await prisma.proposal.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends ProposalCreateManyArgs>(args?: SelectSubset<T, ProposalCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Proposals and returns the data saved in the database.
+     * @param {ProposalCreateManyAndReturnArgs} args - Arguments to create many Proposals.
+     * @example
+     * // Create many Proposals
+     * const proposal = await prisma.proposal.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Proposals and only return the `id`
+     * const proposalWithIdOnly = await prisma.proposal.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends ProposalCreateManyAndReturnArgs>(args?: SelectSubset<T, ProposalCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProposalPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a Proposal.
+     * @param {ProposalDeleteArgs} args - Arguments to delete one Proposal.
+     * @example
+     * // Delete one Proposal
+     * const Proposal = await prisma.proposal.delete({
+     *   where: {
+     *     // ... filter to delete one Proposal
+     *   }
+     * })
+     * 
+     */
+    delete<T extends ProposalDeleteArgs>(args: SelectSubset<T, ProposalDeleteArgs<ExtArgs>>): Prisma__ProposalClient<$Result.GetResult<Prisma.$ProposalPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Proposal.
+     * @param {ProposalUpdateArgs} args - Arguments to update one Proposal.
+     * @example
+     * // Update one Proposal
+     * const proposal = await prisma.proposal.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends ProposalUpdateArgs>(args: SelectSubset<T, ProposalUpdateArgs<ExtArgs>>): Prisma__ProposalClient<$Result.GetResult<Prisma.$ProposalPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Proposals.
+     * @param {ProposalDeleteManyArgs} args - Arguments to filter Proposals to delete.
+     * @example
+     * // Delete a few Proposals
+     * const { count } = await prisma.proposal.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends ProposalDeleteManyArgs>(args?: SelectSubset<T, ProposalDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Proposals.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProposalUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Proposals
+     * const proposal = await prisma.proposal.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends ProposalUpdateManyArgs>(args: SelectSubset<T, ProposalUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Proposals and returns the data updated in the database.
+     * @param {ProposalUpdateManyAndReturnArgs} args - Arguments to update many Proposals.
+     * @example
+     * // Update many Proposals
+     * const proposal = await prisma.proposal.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more Proposals and only return the `id`
+     * const proposalWithIdOnly = await prisma.proposal.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends ProposalUpdateManyAndReturnArgs>(args: SelectSubset<T, ProposalUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProposalPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one Proposal.
+     * @param {ProposalUpsertArgs} args - Arguments to update or create a Proposal.
+     * @example
+     * // Update or create a Proposal
+     * const proposal = await prisma.proposal.upsert({
+     *   create: {
+     *     // ... data to create a Proposal
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Proposal we want to update
+     *   }
+     * })
+     */
+    upsert<T extends ProposalUpsertArgs>(args: SelectSubset<T, ProposalUpsertArgs<ExtArgs>>): Prisma__ProposalClient<$Result.GetResult<Prisma.$ProposalPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Proposals.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProposalCountArgs} args - Arguments to filter Proposals to count.
+     * @example
+     * // Count the number of Proposals
+     * const count = await prisma.proposal.count({
+     *   where: {
+     *     // ... the filter for the Proposals we want to count
+     *   }
+     * })
+    **/
+    count<T extends ProposalCountArgs>(
+      args?: Subset<T, ProposalCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ProposalCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Proposal.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProposalAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ProposalAggregateArgs>(args: Subset<T, ProposalAggregateArgs>): Prisma.PrismaPromise<GetProposalAggregateType<T>>
+
+    /**
+     * Group by Proposal.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProposalGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends ProposalGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: ProposalGroupByArgs['orderBy'] }
+        : { orderBy?: ProposalGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, ProposalGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetProposalGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Proposal model
+   */
+  readonly fields: ProposalFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Proposal.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__ProposalClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    project<T extends ProjectDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ProjectDefaultArgs<ExtArgs>>): Prisma__ProjectClient<$Result.GetResult<Prisma.$ProjectPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Proposal model
+   */
+  interface ProposalFieldRefs {
+    readonly id: FieldRef<"Proposal", 'String'>
+    readonly projectId: FieldRef<"Proposal", 'String'>
+    readonly aiScore: FieldRef<"Proposal", 'Float'>
+    readonly financialScore: FieldRef<"Proposal", 'Float'>
+    readonly sustainabilityScore: FieldRef<"Proposal", 'Float'>
+    readonly riskScore: FieldRef<"Proposal", 'Float'>
+    readonly summary: FieldRef<"Proposal", 'String'>
+    readonly report: FieldRef<"Proposal", 'String'>
+    readonly documentUrl: FieldRef<"Proposal", 'String'>
+    readonly createdAt: FieldRef<"Proposal", 'DateTime'>
+    readonly updatedAt: FieldRef<"Proposal", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Proposal findUnique
+   */
+  export type ProposalFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Proposal
+     */
+    select?: ProposalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Proposal
+     */
+    omit?: ProposalOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProposalInclude<ExtArgs> | null
+    /**
+     * Filter, which Proposal to fetch.
+     */
+    where: ProposalWhereUniqueInput
+  }
+
+  /**
+   * Proposal findUniqueOrThrow
+   */
+  export type ProposalFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Proposal
+     */
+    select?: ProposalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Proposal
+     */
+    omit?: ProposalOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProposalInclude<ExtArgs> | null
+    /**
+     * Filter, which Proposal to fetch.
+     */
+    where: ProposalWhereUniqueInput
+  }
+
+  /**
+   * Proposal findFirst
+   */
+  export type ProposalFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Proposal
+     */
+    select?: ProposalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Proposal
+     */
+    omit?: ProposalOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProposalInclude<ExtArgs> | null
+    /**
+     * Filter, which Proposal to fetch.
+     */
+    where?: ProposalWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Proposals to fetch.
+     */
+    orderBy?: ProposalOrderByWithRelationInput | ProposalOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Proposals.
+     */
+    cursor?: ProposalWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Proposals from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Proposals.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Proposals.
+     */
+    distinct?: ProposalScalarFieldEnum | ProposalScalarFieldEnum[]
+  }
+
+  /**
+   * Proposal findFirstOrThrow
+   */
+  export type ProposalFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Proposal
+     */
+    select?: ProposalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Proposal
+     */
+    omit?: ProposalOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProposalInclude<ExtArgs> | null
+    /**
+     * Filter, which Proposal to fetch.
+     */
+    where?: ProposalWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Proposals to fetch.
+     */
+    orderBy?: ProposalOrderByWithRelationInput | ProposalOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Proposals.
+     */
+    cursor?: ProposalWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Proposals from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Proposals.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Proposals.
+     */
+    distinct?: ProposalScalarFieldEnum | ProposalScalarFieldEnum[]
+  }
+
+  /**
+   * Proposal findMany
+   */
+  export type ProposalFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Proposal
+     */
+    select?: ProposalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Proposal
+     */
+    omit?: ProposalOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProposalInclude<ExtArgs> | null
+    /**
+     * Filter, which Proposals to fetch.
+     */
+    where?: ProposalWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Proposals to fetch.
+     */
+    orderBy?: ProposalOrderByWithRelationInput | ProposalOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Proposals.
+     */
+    cursor?: ProposalWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Proposals from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Proposals.
+     */
+    skip?: number
+    distinct?: ProposalScalarFieldEnum | ProposalScalarFieldEnum[]
+  }
+
+  /**
+   * Proposal create
+   */
+  export type ProposalCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Proposal
+     */
+    select?: ProposalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Proposal
+     */
+    omit?: ProposalOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProposalInclude<ExtArgs> | null
+    /**
+     * The data needed to create a Proposal.
+     */
+    data: XOR<ProposalCreateInput, ProposalUncheckedCreateInput>
+  }
+
+  /**
+   * Proposal createMany
+   */
+  export type ProposalCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Proposals.
+     */
+    data: ProposalCreateManyInput | ProposalCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Proposal createManyAndReturn
+   */
+  export type ProposalCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Proposal
+     */
+    select?: ProposalSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Proposal
+     */
+    omit?: ProposalOmit<ExtArgs> | null
+    /**
+     * The data used to create many Proposals.
+     */
+    data: ProposalCreateManyInput | ProposalCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProposalIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Proposal update
+   */
+  export type ProposalUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Proposal
+     */
+    select?: ProposalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Proposal
+     */
+    omit?: ProposalOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProposalInclude<ExtArgs> | null
+    /**
+     * The data needed to update a Proposal.
+     */
+    data: XOR<ProposalUpdateInput, ProposalUncheckedUpdateInput>
+    /**
+     * Choose, which Proposal to update.
+     */
+    where: ProposalWhereUniqueInput
+  }
+
+  /**
+   * Proposal updateMany
+   */
+  export type ProposalUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Proposals.
+     */
+    data: XOR<ProposalUpdateManyMutationInput, ProposalUncheckedUpdateManyInput>
+    /**
+     * Filter which Proposals to update
+     */
+    where?: ProposalWhereInput
+    /**
+     * Limit how many Proposals to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Proposal updateManyAndReturn
+   */
+  export type ProposalUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Proposal
+     */
+    select?: ProposalSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Proposal
+     */
+    omit?: ProposalOmit<ExtArgs> | null
+    /**
+     * The data used to update Proposals.
+     */
+    data: XOR<ProposalUpdateManyMutationInput, ProposalUncheckedUpdateManyInput>
+    /**
+     * Filter which Proposals to update
+     */
+    where?: ProposalWhereInput
+    /**
+     * Limit how many Proposals to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProposalIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Proposal upsert
+   */
+  export type ProposalUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Proposal
+     */
+    select?: ProposalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Proposal
+     */
+    omit?: ProposalOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProposalInclude<ExtArgs> | null
+    /**
+     * The filter to search for the Proposal to update in case it exists.
+     */
+    where: ProposalWhereUniqueInput
+    /**
+     * In case the Proposal found by the `where` argument doesn't exist, create a new Proposal with this data.
+     */
+    create: XOR<ProposalCreateInput, ProposalUncheckedCreateInput>
+    /**
+     * In case the Proposal was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ProposalUpdateInput, ProposalUncheckedUpdateInput>
+  }
+
+  /**
+   * Proposal delete
+   */
+  export type ProposalDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Proposal
+     */
+    select?: ProposalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Proposal
+     */
+    omit?: ProposalOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProposalInclude<ExtArgs> | null
+    /**
+     * Filter which Proposal to delete.
+     */
+    where: ProposalWhereUniqueInput
+  }
+
+  /**
+   * Proposal deleteMany
+   */
+  export type ProposalDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Proposals to delete
+     */
+    where?: ProposalWhereInput
+    /**
+     * Limit how many Proposals to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * Proposal without action
+   */
+  export type ProposalDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Proposal
+     */
+    select?: ProposalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Proposal
+     */
+    omit?: ProposalOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProposalInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model Interest
+   */
+
+  export type AggregateInterest = {
+    _count: InterestCountAggregateOutputType | null
+    _min: InterestMinAggregateOutputType | null
+    _max: InterestMaxAggregateOutputType | null
+  }
+
+  export type InterestMinAggregateOutputType = {
+    id: string | null
+    investorId: string | null
+    projectId: string | null
+    createdAt: Date | null
+  }
+
+  export type InterestMaxAggregateOutputType = {
+    id: string | null
+    investorId: string | null
+    projectId: string | null
+    createdAt: Date | null
+  }
+
+  export type InterestCountAggregateOutputType = {
+    id: number
+    investorId: number
+    projectId: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type InterestMinAggregateInputType = {
+    id?: true
+    investorId?: true
+    projectId?: true
+    createdAt?: true
+  }
+
+  export type InterestMaxAggregateInputType = {
+    id?: true
+    investorId?: true
+    projectId?: true
+    createdAt?: true
+  }
+
+  export type InterestCountAggregateInputType = {
+    id?: true
+    investorId?: true
+    projectId?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type InterestAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Interest to aggregate.
+     */
+    where?: InterestWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Interests to fetch.
+     */
+    orderBy?: InterestOrderByWithRelationInput | InterestOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: InterestWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Interests from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Interests.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Interests
+    **/
+    _count?: true | InterestCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: InterestMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: InterestMaxAggregateInputType
+  }
+
+  export type GetInterestAggregateType<T extends InterestAggregateArgs> = {
+        [P in keyof T & keyof AggregateInterest]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateInterest[P]>
+      : GetScalarType<T[P], AggregateInterest[P]>
+  }
+
+
+
+
+  export type InterestGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: InterestWhereInput
+    orderBy?: InterestOrderByWithAggregationInput | InterestOrderByWithAggregationInput[]
+    by: InterestScalarFieldEnum[] | InterestScalarFieldEnum
+    having?: InterestScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: InterestCountAggregateInputType | true
+    _min?: InterestMinAggregateInputType
+    _max?: InterestMaxAggregateInputType
+  }
+
+  export type InterestGroupByOutputType = {
+    id: string
+    investorId: string
+    projectId: string
+    createdAt: Date
+    _count: InterestCountAggregateOutputType | null
+    _min: InterestMinAggregateOutputType | null
+    _max: InterestMaxAggregateOutputType | null
+  }
+
+  type GetInterestGroupByPayload<T extends InterestGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<InterestGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof InterestGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], InterestGroupByOutputType[P]>
+            : GetScalarType<T[P], InterestGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type InterestSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    investorId?: boolean
+    projectId?: boolean
+    createdAt?: boolean
+    investor?: boolean | UserDefaultArgs<ExtArgs>
+    project?: boolean | ProjectDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["interest"]>
+
+  export type InterestSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    investorId?: boolean
+    projectId?: boolean
+    createdAt?: boolean
+    investor?: boolean | UserDefaultArgs<ExtArgs>
+    project?: boolean | ProjectDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["interest"]>
+
+  export type InterestSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    investorId?: boolean
+    projectId?: boolean
+    createdAt?: boolean
+    investor?: boolean | UserDefaultArgs<ExtArgs>
+    project?: boolean | ProjectDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["interest"]>
+
+  export type InterestSelectScalar = {
+    id?: boolean
+    investorId?: boolean
+    projectId?: boolean
+    createdAt?: boolean
+  }
+
+  export type InterestOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "investorId" | "projectId" | "createdAt", ExtArgs["result"]["interest"]>
+  export type InterestInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    investor?: boolean | UserDefaultArgs<ExtArgs>
+    project?: boolean | ProjectDefaultArgs<ExtArgs>
+  }
+  export type InterestIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    investor?: boolean | UserDefaultArgs<ExtArgs>
+    project?: boolean | ProjectDefaultArgs<ExtArgs>
+  }
+  export type InterestIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    investor?: boolean | UserDefaultArgs<ExtArgs>
+    project?: boolean | ProjectDefaultArgs<ExtArgs>
+  }
+
+  export type $InterestPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Interest"
+    objects: {
+      investor: Prisma.$UserPayload<ExtArgs>
+      project: Prisma.$ProjectPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      investorId: string
+      projectId: string
+      createdAt: Date
+    }, ExtArgs["result"]["interest"]>
+    composites: {}
+  }
+
+  type InterestGetPayload<S extends boolean | null | undefined | InterestDefaultArgs> = $Result.GetResult<Prisma.$InterestPayload, S>
+
+  type InterestCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<InterestFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: InterestCountAggregateInputType | true
+    }
+
+  export interface InterestDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Interest'], meta: { name: 'Interest' } }
+    /**
+     * Find zero or one Interest that matches the filter.
+     * @param {InterestFindUniqueArgs} args - Arguments to find a Interest
+     * @example
+     * // Get one Interest
+     * const interest = await prisma.interest.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends InterestFindUniqueArgs>(args: SelectSubset<T, InterestFindUniqueArgs<ExtArgs>>): Prisma__InterestClient<$Result.GetResult<Prisma.$InterestPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Interest that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {InterestFindUniqueOrThrowArgs} args - Arguments to find a Interest
+     * @example
+     * // Get one Interest
+     * const interest = await prisma.interest.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends InterestFindUniqueOrThrowArgs>(args: SelectSubset<T, InterestFindUniqueOrThrowArgs<ExtArgs>>): Prisma__InterestClient<$Result.GetResult<Prisma.$InterestPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Interest that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {InterestFindFirstArgs} args - Arguments to find a Interest
+     * @example
+     * // Get one Interest
+     * const interest = await prisma.interest.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends InterestFindFirstArgs>(args?: SelectSubset<T, InterestFindFirstArgs<ExtArgs>>): Prisma__InterestClient<$Result.GetResult<Prisma.$InterestPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Interest that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {InterestFindFirstOrThrowArgs} args - Arguments to find a Interest
+     * @example
+     * // Get one Interest
+     * const interest = await prisma.interest.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends InterestFindFirstOrThrowArgs>(args?: SelectSubset<T, InterestFindFirstOrThrowArgs<ExtArgs>>): Prisma__InterestClient<$Result.GetResult<Prisma.$InterestPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Interests that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {InterestFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Interests
+     * const interests = await prisma.interest.findMany()
+     * 
+     * // Get first 10 Interests
+     * const interests = await prisma.interest.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const interestWithIdOnly = await prisma.interest.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends InterestFindManyArgs>(args?: SelectSubset<T, InterestFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InterestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Interest.
+     * @param {InterestCreateArgs} args - Arguments to create a Interest.
+     * @example
+     * // Create one Interest
+     * const Interest = await prisma.interest.create({
+     *   data: {
+     *     // ... data to create a Interest
+     *   }
+     * })
+     * 
+     */
+    create<T extends InterestCreateArgs>(args: SelectSubset<T, InterestCreateArgs<ExtArgs>>): Prisma__InterestClient<$Result.GetResult<Prisma.$InterestPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Interests.
+     * @param {InterestCreateManyArgs} args - Arguments to create many Interests.
+     * @example
+     * // Create many Interests
+     * const interest = await prisma.interest.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends InterestCreateManyArgs>(args?: SelectSubset<T, InterestCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Interests and returns the data saved in the database.
+     * @param {InterestCreateManyAndReturnArgs} args - Arguments to create many Interests.
+     * @example
+     * // Create many Interests
+     * const interest = await prisma.interest.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Interests and only return the `id`
+     * const interestWithIdOnly = await prisma.interest.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends InterestCreateManyAndReturnArgs>(args?: SelectSubset<T, InterestCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InterestPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a Interest.
+     * @param {InterestDeleteArgs} args - Arguments to delete one Interest.
+     * @example
+     * // Delete one Interest
+     * const Interest = await prisma.interest.delete({
+     *   where: {
+     *     // ... filter to delete one Interest
+     *   }
+     * })
+     * 
+     */
+    delete<T extends InterestDeleteArgs>(args: SelectSubset<T, InterestDeleteArgs<ExtArgs>>): Prisma__InterestClient<$Result.GetResult<Prisma.$InterestPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Interest.
+     * @param {InterestUpdateArgs} args - Arguments to update one Interest.
+     * @example
+     * // Update one Interest
+     * const interest = await prisma.interest.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends InterestUpdateArgs>(args: SelectSubset<T, InterestUpdateArgs<ExtArgs>>): Prisma__InterestClient<$Result.GetResult<Prisma.$InterestPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Interests.
+     * @param {InterestDeleteManyArgs} args - Arguments to filter Interests to delete.
+     * @example
+     * // Delete a few Interests
+     * const { count } = await prisma.interest.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends InterestDeleteManyArgs>(args?: SelectSubset<T, InterestDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Interests.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {InterestUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Interests
+     * const interest = await prisma.interest.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends InterestUpdateManyArgs>(args: SelectSubset<T, InterestUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Interests and returns the data updated in the database.
+     * @param {InterestUpdateManyAndReturnArgs} args - Arguments to update many Interests.
+     * @example
+     * // Update many Interests
+     * const interest = await prisma.interest.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more Interests and only return the `id`
+     * const interestWithIdOnly = await prisma.interest.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends InterestUpdateManyAndReturnArgs>(args: SelectSubset<T, InterestUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InterestPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one Interest.
+     * @param {InterestUpsertArgs} args - Arguments to update or create a Interest.
+     * @example
+     * // Update or create a Interest
+     * const interest = await prisma.interest.upsert({
+     *   create: {
+     *     // ... data to create a Interest
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Interest we want to update
+     *   }
+     * })
+     */
+    upsert<T extends InterestUpsertArgs>(args: SelectSubset<T, InterestUpsertArgs<ExtArgs>>): Prisma__InterestClient<$Result.GetResult<Prisma.$InterestPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Interests.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {InterestCountArgs} args - Arguments to filter Interests to count.
+     * @example
+     * // Count the number of Interests
+     * const count = await prisma.interest.count({
+     *   where: {
+     *     // ... the filter for the Interests we want to count
+     *   }
+     * })
+    **/
+    count<T extends InterestCountArgs>(
+      args?: Subset<T, InterestCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], InterestCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Interest.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {InterestAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends InterestAggregateArgs>(args: Subset<T, InterestAggregateArgs>): Prisma.PrismaPromise<GetInterestAggregateType<T>>
+
+    /**
+     * Group by Interest.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {InterestGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends InterestGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: InterestGroupByArgs['orderBy'] }
+        : { orderBy?: InterestGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, InterestGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetInterestGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Interest model
+   */
+  readonly fields: InterestFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Interest.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__InterestClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    investor<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    project<T extends ProjectDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ProjectDefaultArgs<ExtArgs>>): Prisma__ProjectClient<$Result.GetResult<Prisma.$ProjectPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Interest model
+   */
+  interface InterestFieldRefs {
+    readonly id: FieldRef<"Interest", 'String'>
+    readonly investorId: FieldRef<"Interest", 'String'>
+    readonly projectId: FieldRef<"Interest", 'String'>
+    readonly createdAt: FieldRef<"Interest", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Interest findUnique
+   */
+  export type InterestFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Interest
+     */
+    select?: InterestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Interest
+     */
+    omit?: InterestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InterestInclude<ExtArgs> | null
+    /**
+     * Filter, which Interest to fetch.
+     */
+    where: InterestWhereUniqueInput
+  }
+
+  /**
+   * Interest findUniqueOrThrow
+   */
+  export type InterestFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Interest
+     */
+    select?: InterestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Interest
+     */
+    omit?: InterestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InterestInclude<ExtArgs> | null
+    /**
+     * Filter, which Interest to fetch.
+     */
+    where: InterestWhereUniqueInput
+  }
+
+  /**
+   * Interest findFirst
+   */
+  export type InterestFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Interest
+     */
+    select?: InterestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Interest
+     */
+    omit?: InterestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InterestInclude<ExtArgs> | null
+    /**
+     * Filter, which Interest to fetch.
+     */
+    where?: InterestWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Interests to fetch.
+     */
+    orderBy?: InterestOrderByWithRelationInput | InterestOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Interests.
+     */
+    cursor?: InterestWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Interests from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Interests.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Interests.
+     */
+    distinct?: InterestScalarFieldEnum | InterestScalarFieldEnum[]
+  }
+
+  /**
+   * Interest findFirstOrThrow
+   */
+  export type InterestFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Interest
+     */
+    select?: InterestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Interest
+     */
+    omit?: InterestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InterestInclude<ExtArgs> | null
+    /**
+     * Filter, which Interest to fetch.
+     */
+    where?: InterestWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Interests to fetch.
+     */
+    orderBy?: InterestOrderByWithRelationInput | InterestOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Interests.
+     */
+    cursor?: InterestWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Interests from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Interests.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Interests.
+     */
+    distinct?: InterestScalarFieldEnum | InterestScalarFieldEnum[]
+  }
+
+  /**
+   * Interest findMany
+   */
+  export type InterestFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Interest
+     */
+    select?: InterestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Interest
+     */
+    omit?: InterestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InterestInclude<ExtArgs> | null
+    /**
+     * Filter, which Interests to fetch.
+     */
+    where?: InterestWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Interests to fetch.
+     */
+    orderBy?: InterestOrderByWithRelationInput | InterestOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Interests.
+     */
+    cursor?: InterestWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Interests from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Interests.
+     */
+    skip?: number
+    distinct?: InterestScalarFieldEnum | InterestScalarFieldEnum[]
+  }
+
+  /**
+   * Interest create
+   */
+  export type InterestCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Interest
+     */
+    select?: InterestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Interest
+     */
+    omit?: InterestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InterestInclude<ExtArgs> | null
+    /**
+     * The data needed to create a Interest.
+     */
+    data: XOR<InterestCreateInput, InterestUncheckedCreateInput>
+  }
+
+  /**
+   * Interest createMany
+   */
+  export type InterestCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Interests.
+     */
+    data: InterestCreateManyInput | InterestCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Interest createManyAndReturn
+   */
+  export type InterestCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Interest
+     */
+    select?: InterestSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Interest
+     */
+    omit?: InterestOmit<ExtArgs> | null
+    /**
+     * The data used to create many Interests.
+     */
+    data: InterestCreateManyInput | InterestCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InterestIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Interest update
+   */
+  export type InterestUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Interest
+     */
+    select?: InterestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Interest
+     */
+    omit?: InterestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InterestInclude<ExtArgs> | null
+    /**
+     * The data needed to update a Interest.
+     */
+    data: XOR<InterestUpdateInput, InterestUncheckedUpdateInput>
+    /**
+     * Choose, which Interest to update.
+     */
+    where: InterestWhereUniqueInput
+  }
+
+  /**
+   * Interest updateMany
+   */
+  export type InterestUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Interests.
+     */
+    data: XOR<InterestUpdateManyMutationInput, InterestUncheckedUpdateManyInput>
+    /**
+     * Filter which Interests to update
+     */
+    where?: InterestWhereInput
+    /**
+     * Limit how many Interests to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Interest updateManyAndReturn
+   */
+  export type InterestUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Interest
+     */
+    select?: InterestSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Interest
+     */
+    omit?: InterestOmit<ExtArgs> | null
+    /**
+     * The data used to update Interests.
+     */
+    data: XOR<InterestUpdateManyMutationInput, InterestUncheckedUpdateManyInput>
+    /**
+     * Filter which Interests to update
+     */
+    where?: InterestWhereInput
+    /**
+     * Limit how many Interests to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InterestIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Interest upsert
+   */
+  export type InterestUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Interest
+     */
+    select?: InterestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Interest
+     */
+    omit?: InterestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InterestInclude<ExtArgs> | null
+    /**
+     * The filter to search for the Interest to update in case it exists.
+     */
+    where: InterestWhereUniqueInput
+    /**
+     * In case the Interest found by the `where` argument doesn't exist, create a new Interest with this data.
+     */
+    create: XOR<InterestCreateInput, InterestUncheckedCreateInput>
+    /**
+     * In case the Interest was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<InterestUpdateInput, InterestUncheckedUpdateInput>
+  }
+
+  /**
+   * Interest delete
+   */
+  export type InterestDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Interest
+     */
+    select?: InterestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Interest
+     */
+    omit?: InterestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InterestInclude<ExtArgs> | null
+    /**
+     * Filter which Interest to delete.
+     */
+    where: InterestWhereUniqueInput
+  }
+
+  /**
+   * Interest deleteMany
+   */
+  export type InterestDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Interests to delete
+     */
+    where?: InterestWhereInput
+    /**
+     * Limit how many Interests to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * Interest without action
+   */
+  export type InterestDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Interest
+     */
+    select?: InterestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Interest
+     */
+    omit?: InterestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InterestInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -5649,6 +9819,69 @@ export namespace Prisma {
   export type VerificationScalarFieldEnum = (typeof VerificationScalarFieldEnum)[keyof typeof VerificationScalarFieldEnum]
 
 
+  export const ProjectScalarFieldEnum: {
+    id: 'id',
+    name: 'name',
+    description: 'description',
+    location: 'location',
+    sector: 'sector',
+    status: 'status',
+    capacityMW: 'capacityMW',
+    estimatedLifetimeYears: 'estimatedLifetimeYears',
+    estimatedCostUSD: 'estimatedCostUSD',
+    fundingNeededUSD: 'fundingNeededUSD',
+    operationalCostUSD: 'operationalCostUSD',
+    expectedROI: 'expectedROI',
+    paybackPeriodYears: 'paybackPeriodYears',
+    carbonOffsetTonnesPerYear: 'carbonOffsetTonnesPerYear',
+    renewablePercentage: 'renewablePercentage',
+    landUseHectares: 'landUseHectares',
+    waterUsageCubicMeters: 'waterUsageCubicMeters',
+    communityImpactScore: 'communityImpactScore',
+    technologyType: 'technologyType',
+    efficiencyPercentage: 'efficiencyPercentage',
+    gridConnectivity: 'gridConnectivity',
+    storageIncluded: 'storageIncluded',
+    averageUptimePercentage: 'averageUptimePercentage',
+    regulatoryApproval: 'regulatoryApproval',
+    riskLevel: 'riskLevel',
+    climateResilienceScore: 'climateResilienceScore',
+    legalDisputes: 'legalDisputes',
+    ownerId: 'ownerId',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type ProjectScalarFieldEnum = (typeof ProjectScalarFieldEnum)[keyof typeof ProjectScalarFieldEnum]
+
+
+  export const ProposalScalarFieldEnum: {
+    id: 'id',
+    projectId: 'projectId',
+    aiScore: 'aiScore',
+    financialScore: 'financialScore',
+    sustainabilityScore: 'sustainabilityScore',
+    riskScore: 'riskScore',
+    summary: 'summary',
+    report: 'report',
+    documentUrl: 'documentUrl',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type ProposalScalarFieldEnum = (typeof ProposalScalarFieldEnum)[keyof typeof ProposalScalarFieldEnum]
+
+
+  export const InterestScalarFieldEnum: {
+    id: 'id',
+    investorId: 'investorId',
+    projectId: 'projectId',
+    createdAt: 'createdAt'
+  };
+
+  export type InterestScalarFieldEnum = (typeof InterestScalarFieldEnum)[keyof typeof InterestScalarFieldEnum]
+
+
   export const SortOrder: {
     asc: 'asc',
     desc: 'desc'
@@ -5700,6 +9933,20 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'Role'
+   */
+  export type EnumRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Role'>
+    
+
+
+  /**
+   * Reference to a field of type 'Role[]'
+   */
+  export type ListEnumRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Role[]'>
+    
+
+
+  /**
    * Reference to a field of type 'DateTime'
    */
   export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime'>
@@ -5710,6 +9957,34 @@ export namespace Prisma {
    * Reference to a field of type 'DateTime[]'
    */
   export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'ProjectStatus'
+   */
+  export type EnumProjectStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ProjectStatus'>
+    
+
+
+  /**
+   * Reference to a field of type 'ProjectStatus[]'
+   */
+  export type ListEnumProjectStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ProjectStatus[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'Float'
+   */
+  export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
+    
+
+
+  /**
+   * Reference to a field of type 'Float[]'
+   */
+  export type ListFloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float[]'>
     
 
 
@@ -5738,12 +10013,14 @@ export namespace Prisma {
     name?: StringFilter<"User"> | string
     email?: StringFilter<"User"> | string
     emailVerified?: BoolFilter<"User"> | boolean
-    role?: StringNullableFilter<"User"> | string | null
+    role?: EnumRoleNullableFilter<"User"> | $Enums.Role | null
     image?: StringNullableFilter<"User"> | string | null
     createdAt?: DateTimeFilter<"User"> | Date | string
     updatedAt?: DateTimeFilter<"User"> | Date | string
     sessions?: SessionListRelationFilter
     accounts?: AccountListRelationFilter
+    projects?: ProjectListRelationFilter
+    interests?: InterestListRelationFilter
   }
 
   export type UserOrderByWithRelationInput = {
@@ -5757,6 +10034,8 @@ export namespace Prisma {
     updatedAt?: SortOrder
     sessions?: SessionOrderByRelationAggregateInput
     accounts?: AccountOrderByRelationAggregateInput
+    projects?: ProjectOrderByRelationAggregateInput
+    interests?: InterestOrderByRelationAggregateInput
   }
 
   export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -5767,12 +10046,14 @@ export namespace Prisma {
     NOT?: UserWhereInput | UserWhereInput[]
     name?: StringFilter<"User"> | string
     emailVerified?: BoolFilter<"User"> | boolean
-    role?: StringNullableFilter<"User"> | string | null
+    role?: EnumRoleNullableFilter<"User"> | $Enums.Role | null
     image?: StringNullableFilter<"User"> | string | null
     createdAt?: DateTimeFilter<"User"> | Date | string
     updatedAt?: DateTimeFilter<"User"> | Date | string
     sessions?: SessionListRelationFilter
     accounts?: AccountListRelationFilter
+    projects?: ProjectListRelationFilter
+    interests?: InterestListRelationFilter
   }, "id" | "email">
 
   export type UserOrderByWithAggregationInput = {
@@ -5797,7 +10078,7 @@ export namespace Prisma {
     name?: StringWithAggregatesFilter<"User"> | string
     email?: StringWithAggregatesFilter<"User"> | string
     emailVerified?: BoolWithAggregatesFilter<"User"> | boolean
-    role?: StringNullableWithAggregatesFilter<"User"> | string | null
+    role?: EnumRoleNullableWithAggregatesFilter<"User"> | $Enums.Role | null
     image?: StringNullableWithAggregatesFilter<"User"> | string | null
     createdAt?: DateTimeWithAggregatesFilter<"User"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"User"> | Date | string
@@ -6025,30 +10306,363 @@ export namespace Prisma {
     updatedAt?: DateTimeWithAggregatesFilter<"Verification"> | Date | string
   }
 
+  export type ProjectWhereInput = {
+    AND?: ProjectWhereInput | ProjectWhereInput[]
+    OR?: ProjectWhereInput[]
+    NOT?: ProjectWhereInput | ProjectWhereInput[]
+    id?: StringFilter<"Project"> | string
+    name?: StringFilter<"Project"> | string
+    description?: StringFilter<"Project"> | string
+    location?: StringFilter<"Project"> | string
+    sector?: StringFilter<"Project"> | string
+    status?: EnumProjectStatusFilter<"Project"> | $Enums.ProjectStatus
+    capacityMW?: FloatNullableFilter<"Project"> | number | null
+    estimatedLifetimeYears?: IntNullableFilter<"Project"> | number | null
+    estimatedCostUSD?: FloatNullableFilter<"Project"> | number | null
+    fundingNeededUSD?: FloatNullableFilter<"Project"> | number | null
+    operationalCostUSD?: FloatNullableFilter<"Project"> | number | null
+    expectedROI?: FloatNullableFilter<"Project"> | number | null
+    paybackPeriodYears?: IntNullableFilter<"Project"> | number | null
+    carbonOffsetTonnesPerYear?: FloatNullableFilter<"Project"> | number | null
+    renewablePercentage?: FloatNullableFilter<"Project"> | number | null
+    landUseHectares?: FloatNullableFilter<"Project"> | number | null
+    waterUsageCubicMeters?: FloatNullableFilter<"Project"> | number | null
+    communityImpactScore?: IntNullableFilter<"Project"> | number | null
+    technologyType?: StringNullableFilter<"Project"> | string | null
+    efficiencyPercentage?: FloatNullableFilter<"Project"> | number | null
+    gridConnectivity?: BoolNullableFilter<"Project"> | boolean | null
+    storageIncluded?: BoolNullableFilter<"Project"> | boolean | null
+    averageUptimePercentage?: FloatNullableFilter<"Project"> | number | null
+    regulatoryApproval?: BoolNullableFilter<"Project"> | boolean | null
+    riskLevel?: StringNullableFilter<"Project"> | string | null
+    climateResilienceScore?: IntNullableFilter<"Project"> | number | null
+    legalDisputes?: BoolNullableFilter<"Project"> | boolean | null
+    ownerId?: StringFilter<"Project"> | string
+    createdAt?: DateTimeFilter<"Project"> | Date | string
+    updatedAt?: DateTimeFilter<"Project"> | Date | string
+    owner?: XOR<UserScalarRelationFilter, UserWhereInput>
+    proposal?: XOR<ProposalNullableScalarRelationFilter, ProposalWhereInput> | null
+    interests?: InterestListRelationFilter
+  }
+
+  export type ProjectOrderByWithRelationInput = {
+    id?: SortOrder
+    name?: SortOrder
+    description?: SortOrder
+    location?: SortOrder
+    sector?: SortOrder
+    status?: SortOrder
+    capacityMW?: SortOrderInput | SortOrder
+    estimatedLifetimeYears?: SortOrderInput | SortOrder
+    estimatedCostUSD?: SortOrderInput | SortOrder
+    fundingNeededUSD?: SortOrderInput | SortOrder
+    operationalCostUSD?: SortOrderInput | SortOrder
+    expectedROI?: SortOrderInput | SortOrder
+    paybackPeriodYears?: SortOrderInput | SortOrder
+    carbonOffsetTonnesPerYear?: SortOrderInput | SortOrder
+    renewablePercentage?: SortOrderInput | SortOrder
+    landUseHectares?: SortOrderInput | SortOrder
+    waterUsageCubicMeters?: SortOrderInput | SortOrder
+    communityImpactScore?: SortOrderInput | SortOrder
+    technologyType?: SortOrderInput | SortOrder
+    efficiencyPercentage?: SortOrderInput | SortOrder
+    gridConnectivity?: SortOrderInput | SortOrder
+    storageIncluded?: SortOrderInput | SortOrder
+    averageUptimePercentage?: SortOrderInput | SortOrder
+    regulatoryApproval?: SortOrderInput | SortOrder
+    riskLevel?: SortOrderInput | SortOrder
+    climateResilienceScore?: SortOrderInput | SortOrder
+    legalDisputes?: SortOrderInput | SortOrder
+    ownerId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    owner?: UserOrderByWithRelationInput
+    proposal?: ProposalOrderByWithRelationInput
+    interests?: InterestOrderByRelationAggregateInput
+  }
+
+  export type ProjectWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: ProjectWhereInput | ProjectWhereInput[]
+    OR?: ProjectWhereInput[]
+    NOT?: ProjectWhereInput | ProjectWhereInput[]
+    name?: StringFilter<"Project"> | string
+    description?: StringFilter<"Project"> | string
+    location?: StringFilter<"Project"> | string
+    sector?: StringFilter<"Project"> | string
+    status?: EnumProjectStatusFilter<"Project"> | $Enums.ProjectStatus
+    capacityMW?: FloatNullableFilter<"Project"> | number | null
+    estimatedLifetimeYears?: IntNullableFilter<"Project"> | number | null
+    estimatedCostUSD?: FloatNullableFilter<"Project"> | number | null
+    fundingNeededUSD?: FloatNullableFilter<"Project"> | number | null
+    operationalCostUSD?: FloatNullableFilter<"Project"> | number | null
+    expectedROI?: FloatNullableFilter<"Project"> | number | null
+    paybackPeriodYears?: IntNullableFilter<"Project"> | number | null
+    carbonOffsetTonnesPerYear?: FloatNullableFilter<"Project"> | number | null
+    renewablePercentage?: FloatNullableFilter<"Project"> | number | null
+    landUseHectares?: FloatNullableFilter<"Project"> | number | null
+    waterUsageCubicMeters?: FloatNullableFilter<"Project"> | number | null
+    communityImpactScore?: IntNullableFilter<"Project"> | number | null
+    technologyType?: StringNullableFilter<"Project"> | string | null
+    efficiencyPercentage?: FloatNullableFilter<"Project"> | number | null
+    gridConnectivity?: BoolNullableFilter<"Project"> | boolean | null
+    storageIncluded?: BoolNullableFilter<"Project"> | boolean | null
+    averageUptimePercentage?: FloatNullableFilter<"Project"> | number | null
+    regulatoryApproval?: BoolNullableFilter<"Project"> | boolean | null
+    riskLevel?: StringNullableFilter<"Project"> | string | null
+    climateResilienceScore?: IntNullableFilter<"Project"> | number | null
+    legalDisputes?: BoolNullableFilter<"Project"> | boolean | null
+    ownerId?: StringFilter<"Project"> | string
+    createdAt?: DateTimeFilter<"Project"> | Date | string
+    updatedAt?: DateTimeFilter<"Project"> | Date | string
+    owner?: XOR<UserScalarRelationFilter, UserWhereInput>
+    proposal?: XOR<ProposalNullableScalarRelationFilter, ProposalWhereInput> | null
+    interests?: InterestListRelationFilter
+  }, "id">
+
+  export type ProjectOrderByWithAggregationInput = {
+    id?: SortOrder
+    name?: SortOrder
+    description?: SortOrder
+    location?: SortOrder
+    sector?: SortOrder
+    status?: SortOrder
+    capacityMW?: SortOrderInput | SortOrder
+    estimatedLifetimeYears?: SortOrderInput | SortOrder
+    estimatedCostUSD?: SortOrderInput | SortOrder
+    fundingNeededUSD?: SortOrderInput | SortOrder
+    operationalCostUSD?: SortOrderInput | SortOrder
+    expectedROI?: SortOrderInput | SortOrder
+    paybackPeriodYears?: SortOrderInput | SortOrder
+    carbonOffsetTonnesPerYear?: SortOrderInput | SortOrder
+    renewablePercentage?: SortOrderInput | SortOrder
+    landUseHectares?: SortOrderInput | SortOrder
+    waterUsageCubicMeters?: SortOrderInput | SortOrder
+    communityImpactScore?: SortOrderInput | SortOrder
+    technologyType?: SortOrderInput | SortOrder
+    efficiencyPercentage?: SortOrderInput | SortOrder
+    gridConnectivity?: SortOrderInput | SortOrder
+    storageIncluded?: SortOrderInput | SortOrder
+    averageUptimePercentage?: SortOrderInput | SortOrder
+    regulatoryApproval?: SortOrderInput | SortOrder
+    riskLevel?: SortOrderInput | SortOrder
+    climateResilienceScore?: SortOrderInput | SortOrder
+    legalDisputes?: SortOrderInput | SortOrder
+    ownerId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: ProjectCountOrderByAggregateInput
+    _avg?: ProjectAvgOrderByAggregateInput
+    _max?: ProjectMaxOrderByAggregateInput
+    _min?: ProjectMinOrderByAggregateInput
+    _sum?: ProjectSumOrderByAggregateInput
+  }
+
+  export type ProjectScalarWhereWithAggregatesInput = {
+    AND?: ProjectScalarWhereWithAggregatesInput | ProjectScalarWhereWithAggregatesInput[]
+    OR?: ProjectScalarWhereWithAggregatesInput[]
+    NOT?: ProjectScalarWhereWithAggregatesInput | ProjectScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"Project"> | string
+    name?: StringWithAggregatesFilter<"Project"> | string
+    description?: StringWithAggregatesFilter<"Project"> | string
+    location?: StringWithAggregatesFilter<"Project"> | string
+    sector?: StringWithAggregatesFilter<"Project"> | string
+    status?: EnumProjectStatusWithAggregatesFilter<"Project"> | $Enums.ProjectStatus
+    capacityMW?: FloatNullableWithAggregatesFilter<"Project"> | number | null
+    estimatedLifetimeYears?: IntNullableWithAggregatesFilter<"Project"> | number | null
+    estimatedCostUSD?: FloatNullableWithAggregatesFilter<"Project"> | number | null
+    fundingNeededUSD?: FloatNullableWithAggregatesFilter<"Project"> | number | null
+    operationalCostUSD?: FloatNullableWithAggregatesFilter<"Project"> | number | null
+    expectedROI?: FloatNullableWithAggregatesFilter<"Project"> | number | null
+    paybackPeriodYears?: IntNullableWithAggregatesFilter<"Project"> | number | null
+    carbonOffsetTonnesPerYear?: FloatNullableWithAggregatesFilter<"Project"> | number | null
+    renewablePercentage?: FloatNullableWithAggregatesFilter<"Project"> | number | null
+    landUseHectares?: FloatNullableWithAggregatesFilter<"Project"> | number | null
+    waterUsageCubicMeters?: FloatNullableWithAggregatesFilter<"Project"> | number | null
+    communityImpactScore?: IntNullableWithAggregatesFilter<"Project"> | number | null
+    technologyType?: StringNullableWithAggregatesFilter<"Project"> | string | null
+    efficiencyPercentage?: FloatNullableWithAggregatesFilter<"Project"> | number | null
+    gridConnectivity?: BoolNullableWithAggregatesFilter<"Project"> | boolean | null
+    storageIncluded?: BoolNullableWithAggregatesFilter<"Project"> | boolean | null
+    averageUptimePercentage?: FloatNullableWithAggregatesFilter<"Project"> | number | null
+    regulatoryApproval?: BoolNullableWithAggregatesFilter<"Project"> | boolean | null
+    riskLevel?: StringNullableWithAggregatesFilter<"Project"> | string | null
+    climateResilienceScore?: IntNullableWithAggregatesFilter<"Project"> | number | null
+    legalDisputes?: BoolNullableWithAggregatesFilter<"Project"> | boolean | null
+    ownerId?: StringWithAggregatesFilter<"Project"> | string
+    createdAt?: DateTimeWithAggregatesFilter<"Project"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"Project"> | Date | string
+  }
+
+  export type ProposalWhereInput = {
+    AND?: ProposalWhereInput | ProposalWhereInput[]
+    OR?: ProposalWhereInput[]
+    NOT?: ProposalWhereInput | ProposalWhereInput[]
+    id?: StringFilter<"Proposal"> | string
+    projectId?: StringFilter<"Proposal"> | string
+    aiScore?: FloatFilter<"Proposal"> | number
+    financialScore?: FloatNullableFilter<"Proposal"> | number | null
+    sustainabilityScore?: FloatNullableFilter<"Proposal"> | number | null
+    riskScore?: FloatNullableFilter<"Proposal"> | number | null
+    summary?: StringFilter<"Proposal"> | string
+    report?: StringFilter<"Proposal"> | string
+    documentUrl?: StringNullableFilter<"Proposal"> | string | null
+    createdAt?: DateTimeFilter<"Proposal"> | Date | string
+    updatedAt?: DateTimeFilter<"Proposal"> | Date | string
+    project?: XOR<ProjectScalarRelationFilter, ProjectWhereInput>
+  }
+
+  export type ProposalOrderByWithRelationInput = {
+    id?: SortOrder
+    projectId?: SortOrder
+    aiScore?: SortOrder
+    financialScore?: SortOrderInput | SortOrder
+    sustainabilityScore?: SortOrderInput | SortOrder
+    riskScore?: SortOrderInput | SortOrder
+    summary?: SortOrder
+    report?: SortOrder
+    documentUrl?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    project?: ProjectOrderByWithRelationInput
+  }
+
+  export type ProposalWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    projectId?: string
+    AND?: ProposalWhereInput | ProposalWhereInput[]
+    OR?: ProposalWhereInput[]
+    NOT?: ProposalWhereInput | ProposalWhereInput[]
+    aiScore?: FloatFilter<"Proposal"> | number
+    financialScore?: FloatNullableFilter<"Proposal"> | number | null
+    sustainabilityScore?: FloatNullableFilter<"Proposal"> | number | null
+    riskScore?: FloatNullableFilter<"Proposal"> | number | null
+    summary?: StringFilter<"Proposal"> | string
+    report?: StringFilter<"Proposal"> | string
+    documentUrl?: StringNullableFilter<"Proposal"> | string | null
+    createdAt?: DateTimeFilter<"Proposal"> | Date | string
+    updatedAt?: DateTimeFilter<"Proposal"> | Date | string
+    project?: XOR<ProjectScalarRelationFilter, ProjectWhereInput>
+  }, "id" | "projectId">
+
+  export type ProposalOrderByWithAggregationInput = {
+    id?: SortOrder
+    projectId?: SortOrder
+    aiScore?: SortOrder
+    financialScore?: SortOrderInput | SortOrder
+    sustainabilityScore?: SortOrderInput | SortOrder
+    riskScore?: SortOrderInput | SortOrder
+    summary?: SortOrder
+    report?: SortOrder
+    documentUrl?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: ProposalCountOrderByAggregateInput
+    _avg?: ProposalAvgOrderByAggregateInput
+    _max?: ProposalMaxOrderByAggregateInput
+    _min?: ProposalMinOrderByAggregateInput
+    _sum?: ProposalSumOrderByAggregateInput
+  }
+
+  export type ProposalScalarWhereWithAggregatesInput = {
+    AND?: ProposalScalarWhereWithAggregatesInput | ProposalScalarWhereWithAggregatesInput[]
+    OR?: ProposalScalarWhereWithAggregatesInput[]
+    NOT?: ProposalScalarWhereWithAggregatesInput | ProposalScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"Proposal"> | string
+    projectId?: StringWithAggregatesFilter<"Proposal"> | string
+    aiScore?: FloatWithAggregatesFilter<"Proposal"> | number
+    financialScore?: FloatNullableWithAggregatesFilter<"Proposal"> | number | null
+    sustainabilityScore?: FloatNullableWithAggregatesFilter<"Proposal"> | number | null
+    riskScore?: FloatNullableWithAggregatesFilter<"Proposal"> | number | null
+    summary?: StringWithAggregatesFilter<"Proposal"> | string
+    report?: StringWithAggregatesFilter<"Proposal"> | string
+    documentUrl?: StringNullableWithAggregatesFilter<"Proposal"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"Proposal"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"Proposal"> | Date | string
+  }
+
+  export type InterestWhereInput = {
+    AND?: InterestWhereInput | InterestWhereInput[]
+    OR?: InterestWhereInput[]
+    NOT?: InterestWhereInput | InterestWhereInput[]
+    id?: StringFilter<"Interest"> | string
+    investorId?: StringFilter<"Interest"> | string
+    projectId?: StringFilter<"Interest"> | string
+    createdAt?: DateTimeFilter<"Interest"> | Date | string
+    investor?: XOR<UserScalarRelationFilter, UserWhereInput>
+    project?: XOR<ProjectScalarRelationFilter, ProjectWhereInput>
+  }
+
+  export type InterestOrderByWithRelationInput = {
+    id?: SortOrder
+    investorId?: SortOrder
+    projectId?: SortOrder
+    createdAt?: SortOrder
+    investor?: UserOrderByWithRelationInput
+    project?: ProjectOrderByWithRelationInput
+  }
+
+  export type InterestWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    investorId_projectId?: InterestInvestorIdProjectIdCompoundUniqueInput
+    AND?: InterestWhereInput | InterestWhereInput[]
+    OR?: InterestWhereInput[]
+    NOT?: InterestWhereInput | InterestWhereInput[]
+    investorId?: StringFilter<"Interest"> | string
+    projectId?: StringFilter<"Interest"> | string
+    createdAt?: DateTimeFilter<"Interest"> | Date | string
+    investor?: XOR<UserScalarRelationFilter, UserWhereInput>
+    project?: XOR<ProjectScalarRelationFilter, ProjectWhereInput>
+  }, "id" | "investorId_projectId">
+
+  export type InterestOrderByWithAggregationInput = {
+    id?: SortOrder
+    investorId?: SortOrder
+    projectId?: SortOrder
+    createdAt?: SortOrder
+    _count?: InterestCountOrderByAggregateInput
+    _max?: InterestMaxOrderByAggregateInput
+    _min?: InterestMinOrderByAggregateInput
+  }
+
+  export type InterestScalarWhereWithAggregatesInput = {
+    AND?: InterestScalarWhereWithAggregatesInput | InterestScalarWhereWithAggregatesInput[]
+    OR?: InterestScalarWhereWithAggregatesInput[]
+    NOT?: InterestScalarWhereWithAggregatesInput | InterestScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"Interest"> | string
+    investorId?: StringWithAggregatesFilter<"Interest"> | string
+    projectId?: StringWithAggregatesFilter<"Interest"> | string
+    createdAt?: DateTimeWithAggregatesFilter<"Interest"> | Date | string
+  }
+
   export type UserCreateInput = {
-    id: string
+    id?: string
     name: string
     email: string
     emailVerified?: boolean
-    role?: string | null
+    role?: $Enums.Role | null
     image?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     sessions?: SessionCreateNestedManyWithoutUserInput
     accounts?: AccountCreateNestedManyWithoutUserInput
+    projects?: ProjectCreateNestedManyWithoutOwnerInput
+    interests?: InterestCreateNestedManyWithoutInvestorInput
   }
 
   export type UserUncheckedCreateInput = {
-    id: string
+    id?: string
     name: string
     email: string
     emailVerified?: boolean
-    role?: string | null
+    role?: $Enums.Role | null
     image?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
     accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
+    projects?: ProjectUncheckedCreateNestedManyWithoutOwnerInput
+    interests?: InterestUncheckedCreateNestedManyWithoutInvestorInput
   }
 
   export type UserUpdateInput = {
@@ -6056,12 +10670,14 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
-    role?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: NullableEnumRoleFieldUpdateOperationsInput | $Enums.Role | null
     image?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     sessions?: SessionUpdateManyWithoutUserNestedInput
     accounts?: AccountUpdateManyWithoutUserNestedInput
+    projects?: ProjectUpdateManyWithoutOwnerNestedInput
+    interests?: InterestUpdateManyWithoutInvestorNestedInput
   }
 
   export type UserUncheckedUpdateInput = {
@@ -6069,20 +10685,22 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
-    role?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: NullableEnumRoleFieldUpdateOperationsInput | $Enums.Role | null
     image?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
     accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
+    projects?: ProjectUncheckedUpdateManyWithoutOwnerNestedInput
+    interests?: InterestUncheckedUpdateManyWithoutInvestorNestedInput
   }
 
   export type UserCreateManyInput = {
-    id: string
+    id?: string
     name: string
     email: string
     emailVerified?: boolean
-    role?: string | null
+    role?: $Enums.Role | null
     image?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -6093,7 +10711,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
-    role?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: NullableEnumRoleFieldUpdateOperationsInput | $Enums.Role | null
     image?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -6104,14 +10722,14 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
-    role?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: NullableEnumRoleFieldUpdateOperationsInput | $Enums.Role | null
     image?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type SessionCreateInput = {
-    id: string
+    id?: string
     expiresAt: Date | string
     token: string
     createdAt?: Date | string
@@ -6122,7 +10740,7 @@ export namespace Prisma {
   }
 
   export type SessionUncheckedCreateInput = {
-    id: string
+    id?: string
     expiresAt: Date | string
     token: string
     createdAt?: Date | string
@@ -6155,7 +10773,7 @@ export namespace Prisma {
   }
 
   export type SessionCreateManyInput = {
-    id: string
+    id?: string
     expiresAt: Date | string
     token: string
     createdAt?: Date | string
@@ -6187,7 +10805,7 @@ export namespace Prisma {
   }
 
   export type AccountCreateInput = {
-    id: string
+    id?: string
     accountId: string
     providerId: string
     accessToken?: string | null
@@ -6203,7 +10821,7 @@ export namespace Prisma {
   }
 
   export type AccountUncheckedCreateInput = {
-    id: string
+    id?: string
     accountId: string
     providerId: string
     userId: string
@@ -6251,7 +10869,7 @@ export namespace Prisma {
   }
 
   export type AccountCreateManyInput = {
-    id: string
+    id?: string
     accountId: string
     providerId: string
     userId: string
@@ -6298,7 +10916,7 @@ export namespace Prisma {
   }
 
   export type VerificationCreateInput = {
-    id: string
+    id?: string
     identifier: string
     value: string
     expiresAt: Date | string
@@ -6307,7 +10925,7 @@ export namespace Prisma {
   }
 
   export type VerificationUncheckedCreateInput = {
-    id: string
+    id?: string
     identifier: string
     value: string
     expiresAt: Date | string
@@ -6334,7 +10952,7 @@ export namespace Prisma {
   }
 
   export type VerificationCreateManyInput = {
-    id: string
+    id?: string
     identifier: string
     value: string
     expiresAt: Date | string
@@ -6360,6 +10978,388 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type ProjectCreateInput = {
+    id?: string
+    name: string
+    description: string
+    location: string
+    sector: string
+    status?: $Enums.ProjectStatus
+    capacityMW?: number | null
+    estimatedLifetimeYears?: number | null
+    estimatedCostUSD?: number | null
+    fundingNeededUSD?: number | null
+    operationalCostUSD?: number | null
+    expectedROI?: number | null
+    paybackPeriodYears?: number | null
+    carbonOffsetTonnesPerYear?: number | null
+    renewablePercentage?: number | null
+    landUseHectares?: number | null
+    waterUsageCubicMeters?: number | null
+    communityImpactScore?: number | null
+    technologyType?: string | null
+    efficiencyPercentage?: number | null
+    gridConnectivity?: boolean | null
+    storageIncluded?: boolean | null
+    averageUptimePercentage?: number | null
+    regulatoryApproval?: boolean | null
+    riskLevel?: string | null
+    climateResilienceScore?: number | null
+    legalDisputes?: boolean | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    owner: UserCreateNestedOneWithoutProjectsInput
+    proposal?: ProposalCreateNestedOneWithoutProjectInput
+    interests?: InterestCreateNestedManyWithoutProjectInput
+  }
+
+  export type ProjectUncheckedCreateInput = {
+    id?: string
+    name: string
+    description: string
+    location: string
+    sector: string
+    status?: $Enums.ProjectStatus
+    capacityMW?: number | null
+    estimatedLifetimeYears?: number | null
+    estimatedCostUSD?: number | null
+    fundingNeededUSD?: number | null
+    operationalCostUSD?: number | null
+    expectedROI?: number | null
+    paybackPeriodYears?: number | null
+    carbonOffsetTonnesPerYear?: number | null
+    renewablePercentage?: number | null
+    landUseHectares?: number | null
+    waterUsageCubicMeters?: number | null
+    communityImpactScore?: number | null
+    technologyType?: string | null
+    efficiencyPercentage?: number | null
+    gridConnectivity?: boolean | null
+    storageIncluded?: boolean | null
+    averageUptimePercentage?: number | null
+    regulatoryApproval?: boolean | null
+    riskLevel?: string | null
+    climateResilienceScore?: number | null
+    legalDisputes?: boolean | null
+    ownerId: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    proposal?: ProposalUncheckedCreateNestedOneWithoutProjectInput
+    interests?: InterestUncheckedCreateNestedManyWithoutProjectInput
+  }
+
+  export type ProjectUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    location?: StringFieldUpdateOperationsInput | string
+    sector?: StringFieldUpdateOperationsInput | string
+    status?: EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+    capacityMW?: NullableFloatFieldUpdateOperationsInput | number | null
+    estimatedLifetimeYears?: NullableIntFieldUpdateOperationsInput | number | null
+    estimatedCostUSD?: NullableFloatFieldUpdateOperationsInput | number | null
+    fundingNeededUSD?: NullableFloatFieldUpdateOperationsInput | number | null
+    operationalCostUSD?: NullableFloatFieldUpdateOperationsInput | number | null
+    expectedROI?: NullableFloatFieldUpdateOperationsInput | number | null
+    paybackPeriodYears?: NullableIntFieldUpdateOperationsInput | number | null
+    carbonOffsetTonnesPerYear?: NullableFloatFieldUpdateOperationsInput | number | null
+    renewablePercentage?: NullableFloatFieldUpdateOperationsInput | number | null
+    landUseHectares?: NullableFloatFieldUpdateOperationsInput | number | null
+    waterUsageCubicMeters?: NullableFloatFieldUpdateOperationsInput | number | null
+    communityImpactScore?: NullableIntFieldUpdateOperationsInput | number | null
+    technologyType?: NullableStringFieldUpdateOperationsInput | string | null
+    efficiencyPercentage?: NullableFloatFieldUpdateOperationsInput | number | null
+    gridConnectivity?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    storageIncluded?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    averageUptimePercentage?: NullableFloatFieldUpdateOperationsInput | number | null
+    regulatoryApproval?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    riskLevel?: NullableStringFieldUpdateOperationsInput | string | null
+    climateResilienceScore?: NullableIntFieldUpdateOperationsInput | number | null
+    legalDisputes?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    owner?: UserUpdateOneRequiredWithoutProjectsNestedInput
+    proposal?: ProposalUpdateOneWithoutProjectNestedInput
+    interests?: InterestUpdateManyWithoutProjectNestedInput
+  }
+
+  export type ProjectUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    location?: StringFieldUpdateOperationsInput | string
+    sector?: StringFieldUpdateOperationsInput | string
+    status?: EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+    capacityMW?: NullableFloatFieldUpdateOperationsInput | number | null
+    estimatedLifetimeYears?: NullableIntFieldUpdateOperationsInput | number | null
+    estimatedCostUSD?: NullableFloatFieldUpdateOperationsInput | number | null
+    fundingNeededUSD?: NullableFloatFieldUpdateOperationsInput | number | null
+    operationalCostUSD?: NullableFloatFieldUpdateOperationsInput | number | null
+    expectedROI?: NullableFloatFieldUpdateOperationsInput | number | null
+    paybackPeriodYears?: NullableIntFieldUpdateOperationsInput | number | null
+    carbonOffsetTonnesPerYear?: NullableFloatFieldUpdateOperationsInput | number | null
+    renewablePercentage?: NullableFloatFieldUpdateOperationsInput | number | null
+    landUseHectares?: NullableFloatFieldUpdateOperationsInput | number | null
+    waterUsageCubicMeters?: NullableFloatFieldUpdateOperationsInput | number | null
+    communityImpactScore?: NullableIntFieldUpdateOperationsInput | number | null
+    technologyType?: NullableStringFieldUpdateOperationsInput | string | null
+    efficiencyPercentage?: NullableFloatFieldUpdateOperationsInput | number | null
+    gridConnectivity?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    storageIncluded?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    averageUptimePercentage?: NullableFloatFieldUpdateOperationsInput | number | null
+    regulatoryApproval?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    riskLevel?: NullableStringFieldUpdateOperationsInput | string | null
+    climateResilienceScore?: NullableIntFieldUpdateOperationsInput | number | null
+    legalDisputes?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    ownerId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    proposal?: ProposalUncheckedUpdateOneWithoutProjectNestedInput
+    interests?: InterestUncheckedUpdateManyWithoutProjectNestedInput
+  }
+
+  export type ProjectCreateManyInput = {
+    id?: string
+    name: string
+    description: string
+    location: string
+    sector: string
+    status?: $Enums.ProjectStatus
+    capacityMW?: number | null
+    estimatedLifetimeYears?: number | null
+    estimatedCostUSD?: number | null
+    fundingNeededUSD?: number | null
+    operationalCostUSD?: number | null
+    expectedROI?: number | null
+    paybackPeriodYears?: number | null
+    carbonOffsetTonnesPerYear?: number | null
+    renewablePercentage?: number | null
+    landUseHectares?: number | null
+    waterUsageCubicMeters?: number | null
+    communityImpactScore?: number | null
+    technologyType?: string | null
+    efficiencyPercentage?: number | null
+    gridConnectivity?: boolean | null
+    storageIncluded?: boolean | null
+    averageUptimePercentage?: number | null
+    regulatoryApproval?: boolean | null
+    riskLevel?: string | null
+    climateResilienceScore?: number | null
+    legalDisputes?: boolean | null
+    ownerId: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ProjectUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    location?: StringFieldUpdateOperationsInput | string
+    sector?: StringFieldUpdateOperationsInput | string
+    status?: EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+    capacityMW?: NullableFloatFieldUpdateOperationsInput | number | null
+    estimatedLifetimeYears?: NullableIntFieldUpdateOperationsInput | number | null
+    estimatedCostUSD?: NullableFloatFieldUpdateOperationsInput | number | null
+    fundingNeededUSD?: NullableFloatFieldUpdateOperationsInput | number | null
+    operationalCostUSD?: NullableFloatFieldUpdateOperationsInput | number | null
+    expectedROI?: NullableFloatFieldUpdateOperationsInput | number | null
+    paybackPeriodYears?: NullableIntFieldUpdateOperationsInput | number | null
+    carbonOffsetTonnesPerYear?: NullableFloatFieldUpdateOperationsInput | number | null
+    renewablePercentage?: NullableFloatFieldUpdateOperationsInput | number | null
+    landUseHectares?: NullableFloatFieldUpdateOperationsInput | number | null
+    waterUsageCubicMeters?: NullableFloatFieldUpdateOperationsInput | number | null
+    communityImpactScore?: NullableIntFieldUpdateOperationsInput | number | null
+    technologyType?: NullableStringFieldUpdateOperationsInput | string | null
+    efficiencyPercentage?: NullableFloatFieldUpdateOperationsInput | number | null
+    gridConnectivity?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    storageIncluded?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    averageUptimePercentage?: NullableFloatFieldUpdateOperationsInput | number | null
+    regulatoryApproval?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    riskLevel?: NullableStringFieldUpdateOperationsInput | string | null
+    climateResilienceScore?: NullableIntFieldUpdateOperationsInput | number | null
+    legalDisputes?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ProjectUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    location?: StringFieldUpdateOperationsInput | string
+    sector?: StringFieldUpdateOperationsInput | string
+    status?: EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+    capacityMW?: NullableFloatFieldUpdateOperationsInput | number | null
+    estimatedLifetimeYears?: NullableIntFieldUpdateOperationsInput | number | null
+    estimatedCostUSD?: NullableFloatFieldUpdateOperationsInput | number | null
+    fundingNeededUSD?: NullableFloatFieldUpdateOperationsInput | number | null
+    operationalCostUSD?: NullableFloatFieldUpdateOperationsInput | number | null
+    expectedROI?: NullableFloatFieldUpdateOperationsInput | number | null
+    paybackPeriodYears?: NullableIntFieldUpdateOperationsInput | number | null
+    carbonOffsetTonnesPerYear?: NullableFloatFieldUpdateOperationsInput | number | null
+    renewablePercentage?: NullableFloatFieldUpdateOperationsInput | number | null
+    landUseHectares?: NullableFloatFieldUpdateOperationsInput | number | null
+    waterUsageCubicMeters?: NullableFloatFieldUpdateOperationsInput | number | null
+    communityImpactScore?: NullableIntFieldUpdateOperationsInput | number | null
+    technologyType?: NullableStringFieldUpdateOperationsInput | string | null
+    efficiencyPercentage?: NullableFloatFieldUpdateOperationsInput | number | null
+    gridConnectivity?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    storageIncluded?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    averageUptimePercentage?: NullableFloatFieldUpdateOperationsInput | number | null
+    regulatoryApproval?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    riskLevel?: NullableStringFieldUpdateOperationsInput | string | null
+    climateResilienceScore?: NullableIntFieldUpdateOperationsInput | number | null
+    legalDisputes?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    ownerId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ProposalCreateInput = {
+    id?: string
+    aiScore: number
+    financialScore?: number | null
+    sustainabilityScore?: number | null
+    riskScore?: number | null
+    summary: string
+    report: string
+    documentUrl?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    project: ProjectCreateNestedOneWithoutProposalInput
+  }
+
+  export type ProposalUncheckedCreateInput = {
+    id?: string
+    projectId: string
+    aiScore: number
+    financialScore?: number | null
+    sustainabilityScore?: number | null
+    riskScore?: number | null
+    summary: string
+    report: string
+    documentUrl?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ProposalUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    aiScore?: FloatFieldUpdateOperationsInput | number
+    financialScore?: NullableFloatFieldUpdateOperationsInput | number | null
+    sustainabilityScore?: NullableFloatFieldUpdateOperationsInput | number | null
+    riskScore?: NullableFloatFieldUpdateOperationsInput | number | null
+    summary?: StringFieldUpdateOperationsInput | string
+    report?: StringFieldUpdateOperationsInput | string
+    documentUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    project?: ProjectUpdateOneRequiredWithoutProposalNestedInput
+  }
+
+  export type ProposalUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    projectId?: StringFieldUpdateOperationsInput | string
+    aiScore?: FloatFieldUpdateOperationsInput | number
+    financialScore?: NullableFloatFieldUpdateOperationsInput | number | null
+    sustainabilityScore?: NullableFloatFieldUpdateOperationsInput | number | null
+    riskScore?: NullableFloatFieldUpdateOperationsInput | number | null
+    summary?: StringFieldUpdateOperationsInput | string
+    report?: StringFieldUpdateOperationsInput | string
+    documentUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ProposalCreateManyInput = {
+    id?: string
+    projectId: string
+    aiScore: number
+    financialScore?: number | null
+    sustainabilityScore?: number | null
+    riskScore?: number | null
+    summary: string
+    report: string
+    documentUrl?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ProposalUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    aiScore?: FloatFieldUpdateOperationsInput | number
+    financialScore?: NullableFloatFieldUpdateOperationsInput | number | null
+    sustainabilityScore?: NullableFloatFieldUpdateOperationsInput | number | null
+    riskScore?: NullableFloatFieldUpdateOperationsInput | number | null
+    summary?: StringFieldUpdateOperationsInput | string
+    report?: StringFieldUpdateOperationsInput | string
+    documentUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ProposalUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    projectId?: StringFieldUpdateOperationsInput | string
+    aiScore?: FloatFieldUpdateOperationsInput | number
+    financialScore?: NullableFloatFieldUpdateOperationsInput | number | null
+    sustainabilityScore?: NullableFloatFieldUpdateOperationsInput | number | null
+    riskScore?: NullableFloatFieldUpdateOperationsInput | number | null
+    summary?: StringFieldUpdateOperationsInput | string
+    report?: StringFieldUpdateOperationsInput | string
+    documentUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type InterestCreateInput = {
+    id?: string
+    createdAt?: Date | string
+    investor: UserCreateNestedOneWithoutInterestsInput
+    project: ProjectCreateNestedOneWithoutInterestsInput
+  }
+
+  export type InterestUncheckedCreateInput = {
+    id?: string
+    investorId: string
+    projectId: string
+    createdAt?: Date | string
+  }
+
+  export type InterestUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    investor?: UserUpdateOneRequiredWithoutInterestsNestedInput
+    project?: ProjectUpdateOneRequiredWithoutInterestsNestedInput
+  }
+
+  export type InterestUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    investorId?: StringFieldUpdateOperationsInput | string
+    projectId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type InterestCreateManyInput = {
+    id?: string
+    investorId: string
+    projectId: string
+    createdAt?: Date | string
+  }
+
+  export type InterestUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type InterestUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    investorId?: StringFieldUpdateOperationsInput | string
+    projectId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type StringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -6378,6 +11378,13 @@ export namespace Prisma {
   export type BoolFilter<$PrismaModel = never> = {
     equals?: boolean | BooleanFieldRefInput<$PrismaModel>
     not?: NestedBoolFilter<$PrismaModel> | boolean
+  }
+
+  export type EnumRoleNullableFilter<$PrismaModel = never> = {
+    equals?: $Enums.Role | EnumRoleFieldRefInput<$PrismaModel> | null
+    in?: $Enums.Role[] | ListEnumRoleFieldRefInput<$PrismaModel> | null
+    notIn?: $Enums.Role[] | ListEnumRoleFieldRefInput<$PrismaModel> | null
+    not?: NestedEnumRoleNullableFilter<$PrismaModel> | $Enums.Role | null
   }
 
   export type StringNullableFilter<$PrismaModel = never> = {
@@ -6418,6 +11425,18 @@ export namespace Prisma {
     none?: AccountWhereInput
   }
 
+  export type ProjectListRelationFilter = {
+    every?: ProjectWhereInput
+    some?: ProjectWhereInput
+    none?: ProjectWhereInput
+  }
+
+  export type InterestListRelationFilter = {
+    every?: InterestWhereInput
+    some?: InterestWhereInput
+    none?: InterestWhereInput
+  }
+
   export type SortOrderInput = {
     sort: SortOrder
     nulls?: NullsOrder
@@ -6428,6 +11447,14 @@ export namespace Prisma {
   }
 
   export type AccountOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type ProjectOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type InterestOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -6488,6 +11515,16 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedBoolFilter<$PrismaModel>
     _max?: NestedBoolFilter<$PrismaModel>
+  }
+
+  export type EnumRoleNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.Role | EnumRoleFieldRefInput<$PrismaModel> | null
+    in?: $Enums.Role[] | ListEnumRoleFieldRefInput<$PrismaModel> | null
+    notIn?: $Enums.Role[] | ListEnumRoleFieldRefInput<$PrismaModel> | null
+    not?: NestedEnumRoleNullableWithAggregatesFilter<$PrismaModel> | $Enums.Role | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedEnumRoleNullableFilter<$PrismaModel>
+    _max?: NestedEnumRoleNullableFilter<$PrismaModel>
   }
 
   export type StringNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -6660,6 +11697,344 @@ export namespace Prisma {
     updatedAt?: SortOrder
   }
 
+  export type EnumProjectStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.ProjectStatus | EnumProjectStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.ProjectStatus[] | ListEnumProjectStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ProjectStatus[] | ListEnumProjectStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumProjectStatusFilter<$PrismaModel> | $Enums.ProjectStatus
+  }
+
+  export type FloatNullableFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatNullableFilter<$PrismaModel> | number | null
+  }
+
+  export type IntNullableFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntNullableFilter<$PrismaModel> | number | null
+  }
+
+  export type BoolNullableFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel> | null
+    not?: NestedBoolNullableFilter<$PrismaModel> | boolean | null
+  }
+
+  export type ProposalNullableScalarRelationFilter = {
+    is?: ProposalWhereInput | null
+    isNot?: ProposalWhereInput | null
+  }
+
+  export type ProjectCountOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    description?: SortOrder
+    location?: SortOrder
+    sector?: SortOrder
+    status?: SortOrder
+    capacityMW?: SortOrder
+    estimatedLifetimeYears?: SortOrder
+    estimatedCostUSD?: SortOrder
+    fundingNeededUSD?: SortOrder
+    operationalCostUSD?: SortOrder
+    expectedROI?: SortOrder
+    paybackPeriodYears?: SortOrder
+    carbonOffsetTonnesPerYear?: SortOrder
+    renewablePercentage?: SortOrder
+    landUseHectares?: SortOrder
+    waterUsageCubicMeters?: SortOrder
+    communityImpactScore?: SortOrder
+    technologyType?: SortOrder
+    efficiencyPercentage?: SortOrder
+    gridConnectivity?: SortOrder
+    storageIncluded?: SortOrder
+    averageUptimePercentage?: SortOrder
+    regulatoryApproval?: SortOrder
+    riskLevel?: SortOrder
+    climateResilienceScore?: SortOrder
+    legalDisputes?: SortOrder
+    ownerId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ProjectAvgOrderByAggregateInput = {
+    capacityMW?: SortOrder
+    estimatedLifetimeYears?: SortOrder
+    estimatedCostUSD?: SortOrder
+    fundingNeededUSD?: SortOrder
+    operationalCostUSD?: SortOrder
+    expectedROI?: SortOrder
+    paybackPeriodYears?: SortOrder
+    carbonOffsetTonnesPerYear?: SortOrder
+    renewablePercentage?: SortOrder
+    landUseHectares?: SortOrder
+    waterUsageCubicMeters?: SortOrder
+    communityImpactScore?: SortOrder
+    efficiencyPercentage?: SortOrder
+    averageUptimePercentage?: SortOrder
+    climateResilienceScore?: SortOrder
+  }
+
+  export type ProjectMaxOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    description?: SortOrder
+    location?: SortOrder
+    sector?: SortOrder
+    status?: SortOrder
+    capacityMW?: SortOrder
+    estimatedLifetimeYears?: SortOrder
+    estimatedCostUSD?: SortOrder
+    fundingNeededUSD?: SortOrder
+    operationalCostUSD?: SortOrder
+    expectedROI?: SortOrder
+    paybackPeriodYears?: SortOrder
+    carbonOffsetTonnesPerYear?: SortOrder
+    renewablePercentage?: SortOrder
+    landUseHectares?: SortOrder
+    waterUsageCubicMeters?: SortOrder
+    communityImpactScore?: SortOrder
+    technologyType?: SortOrder
+    efficiencyPercentage?: SortOrder
+    gridConnectivity?: SortOrder
+    storageIncluded?: SortOrder
+    averageUptimePercentage?: SortOrder
+    regulatoryApproval?: SortOrder
+    riskLevel?: SortOrder
+    climateResilienceScore?: SortOrder
+    legalDisputes?: SortOrder
+    ownerId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ProjectMinOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    description?: SortOrder
+    location?: SortOrder
+    sector?: SortOrder
+    status?: SortOrder
+    capacityMW?: SortOrder
+    estimatedLifetimeYears?: SortOrder
+    estimatedCostUSD?: SortOrder
+    fundingNeededUSD?: SortOrder
+    operationalCostUSD?: SortOrder
+    expectedROI?: SortOrder
+    paybackPeriodYears?: SortOrder
+    carbonOffsetTonnesPerYear?: SortOrder
+    renewablePercentage?: SortOrder
+    landUseHectares?: SortOrder
+    waterUsageCubicMeters?: SortOrder
+    communityImpactScore?: SortOrder
+    technologyType?: SortOrder
+    efficiencyPercentage?: SortOrder
+    gridConnectivity?: SortOrder
+    storageIncluded?: SortOrder
+    averageUptimePercentage?: SortOrder
+    regulatoryApproval?: SortOrder
+    riskLevel?: SortOrder
+    climateResilienceScore?: SortOrder
+    legalDisputes?: SortOrder
+    ownerId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ProjectSumOrderByAggregateInput = {
+    capacityMW?: SortOrder
+    estimatedLifetimeYears?: SortOrder
+    estimatedCostUSD?: SortOrder
+    fundingNeededUSD?: SortOrder
+    operationalCostUSD?: SortOrder
+    expectedROI?: SortOrder
+    paybackPeriodYears?: SortOrder
+    carbonOffsetTonnesPerYear?: SortOrder
+    renewablePercentage?: SortOrder
+    landUseHectares?: SortOrder
+    waterUsageCubicMeters?: SortOrder
+    communityImpactScore?: SortOrder
+    efficiencyPercentage?: SortOrder
+    averageUptimePercentage?: SortOrder
+    climateResilienceScore?: SortOrder
+  }
+
+  export type EnumProjectStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.ProjectStatus | EnumProjectStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.ProjectStatus[] | ListEnumProjectStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ProjectStatus[] | ListEnumProjectStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumProjectStatusWithAggregatesFilter<$PrismaModel> | $Enums.ProjectStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumProjectStatusFilter<$PrismaModel>
+    _max?: NestedEnumProjectStatusFilter<$PrismaModel>
+  }
+
+  export type FloatNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatNullableWithAggregatesFilter<$PrismaModel> | number | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _avg?: NestedFloatNullableFilter<$PrismaModel>
+    _sum?: NestedFloatNullableFilter<$PrismaModel>
+    _min?: NestedFloatNullableFilter<$PrismaModel>
+    _max?: NestedFloatNullableFilter<$PrismaModel>
+  }
+
+  export type IntNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntNullableWithAggregatesFilter<$PrismaModel> | number | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _avg?: NestedFloatNullableFilter<$PrismaModel>
+    _sum?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedIntNullableFilter<$PrismaModel>
+    _max?: NestedIntNullableFilter<$PrismaModel>
+  }
+
+  export type BoolNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel> | null
+    not?: NestedBoolNullableWithAggregatesFilter<$PrismaModel> | boolean | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedBoolNullableFilter<$PrismaModel>
+    _max?: NestedBoolNullableFilter<$PrismaModel>
+  }
+
+  export type FloatFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel>
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatFilter<$PrismaModel> | number
+  }
+
+  export type ProjectScalarRelationFilter = {
+    is?: ProjectWhereInput
+    isNot?: ProjectWhereInput
+  }
+
+  export type ProposalCountOrderByAggregateInput = {
+    id?: SortOrder
+    projectId?: SortOrder
+    aiScore?: SortOrder
+    financialScore?: SortOrder
+    sustainabilityScore?: SortOrder
+    riskScore?: SortOrder
+    summary?: SortOrder
+    report?: SortOrder
+    documentUrl?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ProposalAvgOrderByAggregateInput = {
+    aiScore?: SortOrder
+    financialScore?: SortOrder
+    sustainabilityScore?: SortOrder
+    riskScore?: SortOrder
+  }
+
+  export type ProposalMaxOrderByAggregateInput = {
+    id?: SortOrder
+    projectId?: SortOrder
+    aiScore?: SortOrder
+    financialScore?: SortOrder
+    sustainabilityScore?: SortOrder
+    riskScore?: SortOrder
+    summary?: SortOrder
+    report?: SortOrder
+    documentUrl?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ProposalMinOrderByAggregateInput = {
+    id?: SortOrder
+    projectId?: SortOrder
+    aiScore?: SortOrder
+    financialScore?: SortOrder
+    sustainabilityScore?: SortOrder
+    riskScore?: SortOrder
+    summary?: SortOrder
+    report?: SortOrder
+    documentUrl?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ProposalSumOrderByAggregateInput = {
+    aiScore?: SortOrder
+    financialScore?: SortOrder
+    sustainabilityScore?: SortOrder
+    riskScore?: SortOrder
+  }
+
+  export type FloatWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel>
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatWithAggregatesFilter<$PrismaModel> | number
+    _count?: NestedIntFilter<$PrismaModel>
+    _avg?: NestedFloatFilter<$PrismaModel>
+    _sum?: NestedFloatFilter<$PrismaModel>
+    _min?: NestedFloatFilter<$PrismaModel>
+    _max?: NestedFloatFilter<$PrismaModel>
+  }
+
+  export type InterestInvestorIdProjectIdCompoundUniqueInput = {
+    investorId: string
+    projectId: string
+  }
+
+  export type InterestCountOrderByAggregateInput = {
+    id?: SortOrder
+    investorId?: SortOrder
+    projectId?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type InterestMaxOrderByAggregateInput = {
+    id?: SortOrder
+    investorId?: SortOrder
+    projectId?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type InterestMinOrderByAggregateInput = {
+    id?: SortOrder
+    investorId?: SortOrder
+    projectId?: SortOrder
+    createdAt?: SortOrder
+  }
+
   export type SessionCreateNestedManyWithoutUserInput = {
     create?: XOR<SessionCreateWithoutUserInput, SessionUncheckedCreateWithoutUserInput> | SessionCreateWithoutUserInput[] | SessionUncheckedCreateWithoutUserInput[]
     connectOrCreate?: SessionCreateOrConnectWithoutUserInput | SessionCreateOrConnectWithoutUserInput[]
@@ -6672,6 +12047,20 @@ export namespace Prisma {
     connectOrCreate?: AccountCreateOrConnectWithoutUserInput | AccountCreateOrConnectWithoutUserInput[]
     createMany?: AccountCreateManyUserInputEnvelope
     connect?: AccountWhereUniqueInput | AccountWhereUniqueInput[]
+  }
+
+  export type ProjectCreateNestedManyWithoutOwnerInput = {
+    create?: XOR<ProjectCreateWithoutOwnerInput, ProjectUncheckedCreateWithoutOwnerInput> | ProjectCreateWithoutOwnerInput[] | ProjectUncheckedCreateWithoutOwnerInput[]
+    connectOrCreate?: ProjectCreateOrConnectWithoutOwnerInput | ProjectCreateOrConnectWithoutOwnerInput[]
+    createMany?: ProjectCreateManyOwnerInputEnvelope
+    connect?: ProjectWhereUniqueInput | ProjectWhereUniqueInput[]
+  }
+
+  export type InterestCreateNestedManyWithoutInvestorInput = {
+    create?: XOR<InterestCreateWithoutInvestorInput, InterestUncheckedCreateWithoutInvestorInput> | InterestCreateWithoutInvestorInput[] | InterestUncheckedCreateWithoutInvestorInput[]
+    connectOrCreate?: InterestCreateOrConnectWithoutInvestorInput | InterestCreateOrConnectWithoutInvestorInput[]
+    createMany?: InterestCreateManyInvestorInputEnvelope
+    connect?: InterestWhereUniqueInput | InterestWhereUniqueInput[]
   }
 
   export type SessionUncheckedCreateNestedManyWithoutUserInput = {
@@ -6688,12 +12077,30 @@ export namespace Prisma {
     connect?: AccountWhereUniqueInput | AccountWhereUniqueInput[]
   }
 
+  export type ProjectUncheckedCreateNestedManyWithoutOwnerInput = {
+    create?: XOR<ProjectCreateWithoutOwnerInput, ProjectUncheckedCreateWithoutOwnerInput> | ProjectCreateWithoutOwnerInput[] | ProjectUncheckedCreateWithoutOwnerInput[]
+    connectOrCreate?: ProjectCreateOrConnectWithoutOwnerInput | ProjectCreateOrConnectWithoutOwnerInput[]
+    createMany?: ProjectCreateManyOwnerInputEnvelope
+    connect?: ProjectWhereUniqueInput | ProjectWhereUniqueInput[]
+  }
+
+  export type InterestUncheckedCreateNestedManyWithoutInvestorInput = {
+    create?: XOR<InterestCreateWithoutInvestorInput, InterestUncheckedCreateWithoutInvestorInput> | InterestCreateWithoutInvestorInput[] | InterestUncheckedCreateWithoutInvestorInput[]
+    connectOrCreate?: InterestCreateOrConnectWithoutInvestorInput | InterestCreateOrConnectWithoutInvestorInput[]
+    createMany?: InterestCreateManyInvestorInputEnvelope
+    connect?: InterestWhereUniqueInput | InterestWhereUniqueInput[]
+  }
+
   export type StringFieldUpdateOperationsInput = {
     set?: string
   }
 
   export type BoolFieldUpdateOperationsInput = {
     set?: boolean
+  }
+
+  export type NullableEnumRoleFieldUpdateOperationsInput = {
+    set?: $Enums.Role | null
   }
 
   export type NullableStringFieldUpdateOperationsInput = {
@@ -6732,6 +12139,34 @@ export namespace Prisma {
     deleteMany?: AccountScalarWhereInput | AccountScalarWhereInput[]
   }
 
+  export type ProjectUpdateManyWithoutOwnerNestedInput = {
+    create?: XOR<ProjectCreateWithoutOwnerInput, ProjectUncheckedCreateWithoutOwnerInput> | ProjectCreateWithoutOwnerInput[] | ProjectUncheckedCreateWithoutOwnerInput[]
+    connectOrCreate?: ProjectCreateOrConnectWithoutOwnerInput | ProjectCreateOrConnectWithoutOwnerInput[]
+    upsert?: ProjectUpsertWithWhereUniqueWithoutOwnerInput | ProjectUpsertWithWhereUniqueWithoutOwnerInput[]
+    createMany?: ProjectCreateManyOwnerInputEnvelope
+    set?: ProjectWhereUniqueInput | ProjectWhereUniqueInput[]
+    disconnect?: ProjectWhereUniqueInput | ProjectWhereUniqueInput[]
+    delete?: ProjectWhereUniqueInput | ProjectWhereUniqueInput[]
+    connect?: ProjectWhereUniqueInput | ProjectWhereUniqueInput[]
+    update?: ProjectUpdateWithWhereUniqueWithoutOwnerInput | ProjectUpdateWithWhereUniqueWithoutOwnerInput[]
+    updateMany?: ProjectUpdateManyWithWhereWithoutOwnerInput | ProjectUpdateManyWithWhereWithoutOwnerInput[]
+    deleteMany?: ProjectScalarWhereInput | ProjectScalarWhereInput[]
+  }
+
+  export type InterestUpdateManyWithoutInvestorNestedInput = {
+    create?: XOR<InterestCreateWithoutInvestorInput, InterestUncheckedCreateWithoutInvestorInput> | InterestCreateWithoutInvestorInput[] | InterestUncheckedCreateWithoutInvestorInput[]
+    connectOrCreate?: InterestCreateOrConnectWithoutInvestorInput | InterestCreateOrConnectWithoutInvestorInput[]
+    upsert?: InterestUpsertWithWhereUniqueWithoutInvestorInput | InterestUpsertWithWhereUniqueWithoutInvestorInput[]
+    createMany?: InterestCreateManyInvestorInputEnvelope
+    set?: InterestWhereUniqueInput | InterestWhereUniqueInput[]
+    disconnect?: InterestWhereUniqueInput | InterestWhereUniqueInput[]
+    delete?: InterestWhereUniqueInput | InterestWhereUniqueInput[]
+    connect?: InterestWhereUniqueInput | InterestWhereUniqueInput[]
+    update?: InterestUpdateWithWhereUniqueWithoutInvestorInput | InterestUpdateWithWhereUniqueWithoutInvestorInput[]
+    updateMany?: InterestUpdateManyWithWhereWithoutInvestorInput | InterestUpdateManyWithWhereWithoutInvestorInput[]
+    deleteMany?: InterestScalarWhereInput | InterestScalarWhereInput[]
+  }
+
   export type SessionUncheckedUpdateManyWithoutUserNestedInput = {
     create?: XOR<SessionCreateWithoutUserInput, SessionUncheckedCreateWithoutUserInput> | SessionCreateWithoutUserInput[] | SessionUncheckedCreateWithoutUserInput[]
     connectOrCreate?: SessionCreateOrConnectWithoutUserInput | SessionCreateOrConnectWithoutUserInput[]
@@ -6758,6 +12193,34 @@ export namespace Prisma {
     update?: AccountUpdateWithWhereUniqueWithoutUserInput | AccountUpdateWithWhereUniqueWithoutUserInput[]
     updateMany?: AccountUpdateManyWithWhereWithoutUserInput | AccountUpdateManyWithWhereWithoutUserInput[]
     deleteMany?: AccountScalarWhereInput | AccountScalarWhereInput[]
+  }
+
+  export type ProjectUncheckedUpdateManyWithoutOwnerNestedInput = {
+    create?: XOR<ProjectCreateWithoutOwnerInput, ProjectUncheckedCreateWithoutOwnerInput> | ProjectCreateWithoutOwnerInput[] | ProjectUncheckedCreateWithoutOwnerInput[]
+    connectOrCreate?: ProjectCreateOrConnectWithoutOwnerInput | ProjectCreateOrConnectWithoutOwnerInput[]
+    upsert?: ProjectUpsertWithWhereUniqueWithoutOwnerInput | ProjectUpsertWithWhereUniqueWithoutOwnerInput[]
+    createMany?: ProjectCreateManyOwnerInputEnvelope
+    set?: ProjectWhereUniqueInput | ProjectWhereUniqueInput[]
+    disconnect?: ProjectWhereUniqueInput | ProjectWhereUniqueInput[]
+    delete?: ProjectWhereUniqueInput | ProjectWhereUniqueInput[]
+    connect?: ProjectWhereUniqueInput | ProjectWhereUniqueInput[]
+    update?: ProjectUpdateWithWhereUniqueWithoutOwnerInput | ProjectUpdateWithWhereUniqueWithoutOwnerInput[]
+    updateMany?: ProjectUpdateManyWithWhereWithoutOwnerInput | ProjectUpdateManyWithWhereWithoutOwnerInput[]
+    deleteMany?: ProjectScalarWhereInput | ProjectScalarWhereInput[]
+  }
+
+  export type InterestUncheckedUpdateManyWithoutInvestorNestedInput = {
+    create?: XOR<InterestCreateWithoutInvestorInput, InterestUncheckedCreateWithoutInvestorInput> | InterestCreateWithoutInvestorInput[] | InterestUncheckedCreateWithoutInvestorInput[]
+    connectOrCreate?: InterestCreateOrConnectWithoutInvestorInput | InterestCreateOrConnectWithoutInvestorInput[]
+    upsert?: InterestUpsertWithWhereUniqueWithoutInvestorInput | InterestUpsertWithWhereUniqueWithoutInvestorInput[]
+    createMany?: InterestCreateManyInvestorInputEnvelope
+    set?: InterestWhereUniqueInput | InterestWhereUniqueInput[]
+    disconnect?: InterestWhereUniqueInput | InterestWhereUniqueInput[]
+    delete?: InterestWhereUniqueInput | InterestWhereUniqueInput[]
+    connect?: InterestWhereUniqueInput | InterestWhereUniqueInput[]
+    update?: InterestUpdateWithWhereUniqueWithoutInvestorInput | InterestUpdateWithWhereUniqueWithoutInvestorInput[]
+    updateMany?: InterestUpdateManyWithWhereWithoutInvestorInput | InterestUpdateManyWithWhereWithoutInvestorInput[]
+    deleteMany?: InterestScalarWhereInput | InterestScalarWhereInput[]
   }
 
   export type UserCreateNestedOneWithoutSessionsInput = {
@@ -6792,6 +12255,168 @@ export namespace Prisma {
     update?: XOR<XOR<UserUpdateToOneWithWhereWithoutAccountsInput, UserUpdateWithoutAccountsInput>, UserUncheckedUpdateWithoutAccountsInput>
   }
 
+  export type UserCreateNestedOneWithoutProjectsInput = {
+    create?: XOR<UserCreateWithoutProjectsInput, UserUncheckedCreateWithoutProjectsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutProjectsInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type ProposalCreateNestedOneWithoutProjectInput = {
+    create?: XOR<ProposalCreateWithoutProjectInput, ProposalUncheckedCreateWithoutProjectInput>
+    connectOrCreate?: ProposalCreateOrConnectWithoutProjectInput
+    connect?: ProposalWhereUniqueInput
+  }
+
+  export type InterestCreateNestedManyWithoutProjectInput = {
+    create?: XOR<InterestCreateWithoutProjectInput, InterestUncheckedCreateWithoutProjectInput> | InterestCreateWithoutProjectInput[] | InterestUncheckedCreateWithoutProjectInput[]
+    connectOrCreate?: InterestCreateOrConnectWithoutProjectInput | InterestCreateOrConnectWithoutProjectInput[]
+    createMany?: InterestCreateManyProjectInputEnvelope
+    connect?: InterestWhereUniqueInput | InterestWhereUniqueInput[]
+  }
+
+  export type ProposalUncheckedCreateNestedOneWithoutProjectInput = {
+    create?: XOR<ProposalCreateWithoutProjectInput, ProposalUncheckedCreateWithoutProjectInput>
+    connectOrCreate?: ProposalCreateOrConnectWithoutProjectInput
+    connect?: ProposalWhereUniqueInput
+  }
+
+  export type InterestUncheckedCreateNestedManyWithoutProjectInput = {
+    create?: XOR<InterestCreateWithoutProjectInput, InterestUncheckedCreateWithoutProjectInput> | InterestCreateWithoutProjectInput[] | InterestUncheckedCreateWithoutProjectInput[]
+    connectOrCreate?: InterestCreateOrConnectWithoutProjectInput | InterestCreateOrConnectWithoutProjectInput[]
+    createMany?: InterestCreateManyProjectInputEnvelope
+    connect?: InterestWhereUniqueInput | InterestWhereUniqueInput[]
+  }
+
+  export type EnumProjectStatusFieldUpdateOperationsInput = {
+    set?: $Enums.ProjectStatus
+  }
+
+  export type NullableFloatFieldUpdateOperationsInput = {
+    set?: number | null
+    increment?: number
+    decrement?: number
+    multiply?: number
+    divide?: number
+  }
+
+  export type NullableIntFieldUpdateOperationsInput = {
+    set?: number | null
+    increment?: number
+    decrement?: number
+    multiply?: number
+    divide?: number
+  }
+
+  export type NullableBoolFieldUpdateOperationsInput = {
+    set?: boolean | null
+  }
+
+  export type UserUpdateOneRequiredWithoutProjectsNestedInput = {
+    create?: XOR<UserCreateWithoutProjectsInput, UserUncheckedCreateWithoutProjectsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutProjectsInput
+    upsert?: UserUpsertWithoutProjectsInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutProjectsInput, UserUpdateWithoutProjectsInput>, UserUncheckedUpdateWithoutProjectsInput>
+  }
+
+  export type ProposalUpdateOneWithoutProjectNestedInput = {
+    create?: XOR<ProposalCreateWithoutProjectInput, ProposalUncheckedCreateWithoutProjectInput>
+    connectOrCreate?: ProposalCreateOrConnectWithoutProjectInput
+    upsert?: ProposalUpsertWithoutProjectInput
+    disconnect?: ProposalWhereInput | boolean
+    delete?: ProposalWhereInput | boolean
+    connect?: ProposalWhereUniqueInput
+    update?: XOR<XOR<ProposalUpdateToOneWithWhereWithoutProjectInput, ProposalUpdateWithoutProjectInput>, ProposalUncheckedUpdateWithoutProjectInput>
+  }
+
+  export type InterestUpdateManyWithoutProjectNestedInput = {
+    create?: XOR<InterestCreateWithoutProjectInput, InterestUncheckedCreateWithoutProjectInput> | InterestCreateWithoutProjectInput[] | InterestUncheckedCreateWithoutProjectInput[]
+    connectOrCreate?: InterestCreateOrConnectWithoutProjectInput | InterestCreateOrConnectWithoutProjectInput[]
+    upsert?: InterestUpsertWithWhereUniqueWithoutProjectInput | InterestUpsertWithWhereUniqueWithoutProjectInput[]
+    createMany?: InterestCreateManyProjectInputEnvelope
+    set?: InterestWhereUniqueInput | InterestWhereUniqueInput[]
+    disconnect?: InterestWhereUniqueInput | InterestWhereUniqueInput[]
+    delete?: InterestWhereUniqueInput | InterestWhereUniqueInput[]
+    connect?: InterestWhereUniqueInput | InterestWhereUniqueInput[]
+    update?: InterestUpdateWithWhereUniqueWithoutProjectInput | InterestUpdateWithWhereUniqueWithoutProjectInput[]
+    updateMany?: InterestUpdateManyWithWhereWithoutProjectInput | InterestUpdateManyWithWhereWithoutProjectInput[]
+    deleteMany?: InterestScalarWhereInput | InterestScalarWhereInput[]
+  }
+
+  export type ProposalUncheckedUpdateOneWithoutProjectNestedInput = {
+    create?: XOR<ProposalCreateWithoutProjectInput, ProposalUncheckedCreateWithoutProjectInput>
+    connectOrCreate?: ProposalCreateOrConnectWithoutProjectInput
+    upsert?: ProposalUpsertWithoutProjectInput
+    disconnect?: ProposalWhereInput | boolean
+    delete?: ProposalWhereInput | boolean
+    connect?: ProposalWhereUniqueInput
+    update?: XOR<XOR<ProposalUpdateToOneWithWhereWithoutProjectInput, ProposalUpdateWithoutProjectInput>, ProposalUncheckedUpdateWithoutProjectInput>
+  }
+
+  export type InterestUncheckedUpdateManyWithoutProjectNestedInput = {
+    create?: XOR<InterestCreateWithoutProjectInput, InterestUncheckedCreateWithoutProjectInput> | InterestCreateWithoutProjectInput[] | InterestUncheckedCreateWithoutProjectInput[]
+    connectOrCreate?: InterestCreateOrConnectWithoutProjectInput | InterestCreateOrConnectWithoutProjectInput[]
+    upsert?: InterestUpsertWithWhereUniqueWithoutProjectInput | InterestUpsertWithWhereUniqueWithoutProjectInput[]
+    createMany?: InterestCreateManyProjectInputEnvelope
+    set?: InterestWhereUniqueInput | InterestWhereUniqueInput[]
+    disconnect?: InterestWhereUniqueInput | InterestWhereUniqueInput[]
+    delete?: InterestWhereUniqueInput | InterestWhereUniqueInput[]
+    connect?: InterestWhereUniqueInput | InterestWhereUniqueInput[]
+    update?: InterestUpdateWithWhereUniqueWithoutProjectInput | InterestUpdateWithWhereUniqueWithoutProjectInput[]
+    updateMany?: InterestUpdateManyWithWhereWithoutProjectInput | InterestUpdateManyWithWhereWithoutProjectInput[]
+    deleteMany?: InterestScalarWhereInput | InterestScalarWhereInput[]
+  }
+
+  export type ProjectCreateNestedOneWithoutProposalInput = {
+    create?: XOR<ProjectCreateWithoutProposalInput, ProjectUncheckedCreateWithoutProposalInput>
+    connectOrCreate?: ProjectCreateOrConnectWithoutProposalInput
+    connect?: ProjectWhereUniqueInput
+  }
+
+  export type FloatFieldUpdateOperationsInput = {
+    set?: number
+    increment?: number
+    decrement?: number
+    multiply?: number
+    divide?: number
+  }
+
+  export type ProjectUpdateOneRequiredWithoutProposalNestedInput = {
+    create?: XOR<ProjectCreateWithoutProposalInput, ProjectUncheckedCreateWithoutProposalInput>
+    connectOrCreate?: ProjectCreateOrConnectWithoutProposalInput
+    upsert?: ProjectUpsertWithoutProposalInput
+    connect?: ProjectWhereUniqueInput
+    update?: XOR<XOR<ProjectUpdateToOneWithWhereWithoutProposalInput, ProjectUpdateWithoutProposalInput>, ProjectUncheckedUpdateWithoutProposalInput>
+  }
+
+  export type UserCreateNestedOneWithoutInterestsInput = {
+    create?: XOR<UserCreateWithoutInterestsInput, UserUncheckedCreateWithoutInterestsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutInterestsInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type ProjectCreateNestedOneWithoutInterestsInput = {
+    create?: XOR<ProjectCreateWithoutInterestsInput, ProjectUncheckedCreateWithoutInterestsInput>
+    connectOrCreate?: ProjectCreateOrConnectWithoutInterestsInput
+    connect?: ProjectWhereUniqueInput
+  }
+
+  export type UserUpdateOneRequiredWithoutInterestsNestedInput = {
+    create?: XOR<UserCreateWithoutInterestsInput, UserUncheckedCreateWithoutInterestsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutInterestsInput
+    upsert?: UserUpsertWithoutInterestsInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutInterestsInput, UserUpdateWithoutInterestsInput>, UserUncheckedUpdateWithoutInterestsInput>
+  }
+
+  export type ProjectUpdateOneRequiredWithoutInterestsNestedInput = {
+    create?: XOR<ProjectCreateWithoutInterestsInput, ProjectUncheckedCreateWithoutInterestsInput>
+    connectOrCreate?: ProjectCreateOrConnectWithoutInterestsInput
+    upsert?: ProjectUpsertWithoutInterestsInput
+    connect?: ProjectWhereUniqueInput
+    update?: XOR<XOR<ProjectUpdateToOneWithWhereWithoutInterestsInput, ProjectUpdateWithoutInterestsInput>, ProjectUncheckedUpdateWithoutInterestsInput>
+  }
+
   export type NestedStringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -6809,6 +12434,13 @@ export namespace Prisma {
   export type NestedBoolFilter<$PrismaModel = never> = {
     equals?: boolean | BooleanFieldRefInput<$PrismaModel>
     not?: NestedBoolFilter<$PrismaModel> | boolean
+  }
+
+  export type NestedEnumRoleNullableFilter<$PrismaModel = never> = {
+    equals?: $Enums.Role | EnumRoleFieldRefInput<$PrismaModel> | null
+    in?: $Enums.Role[] | ListEnumRoleFieldRefInput<$PrismaModel> | null
+    notIn?: $Enums.Role[] | ListEnumRoleFieldRefInput<$PrismaModel> | null
+    not?: NestedEnumRoleNullableFilter<$PrismaModel> | $Enums.Role | null
   }
 
   export type NestedStringNullableFilter<$PrismaModel = never> = {
@@ -6872,6 +12504,27 @@ export namespace Prisma {
     _max?: NestedBoolFilter<$PrismaModel>
   }
 
+  export type NestedEnumRoleNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.Role | EnumRoleFieldRefInput<$PrismaModel> | null
+    in?: $Enums.Role[] | ListEnumRoleFieldRefInput<$PrismaModel> | null
+    notIn?: $Enums.Role[] | ListEnumRoleFieldRefInput<$PrismaModel> | null
+    not?: NestedEnumRoleNullableWithAggregatesFilter<$PrismaModel> | $Enums.Role | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedEnumRoleNullableFilter<$PrismaModel>
+    _max?: NestedEnumRoleNullableFilter<$PrismaModel>
+  }
+
+  export type NestedIntNullableFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntNullableFilter<$PrismaModel> | number | null
+  }
+
   export type NestedStringNullableWithAggregatesFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel> | null
     in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
@@ -6887,17 +12540,6 @@ export namespace Prisma {
     _count?: NestedIntNullableFilter<$PrismaModel>
     _min?: NestedStringNullableFilter<$PrismaModel>
     _max?: NestedStringNullableFilter<$PrismaModel>
-  }
-
-  export type NestedIntNullableFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel> | null
-    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntNullableFilter<$PrismaModel> | number | null
   }
 
   export type NestedDateTimeWithAggregatesFilter<$PrismaModel = never> = {
@@ -6939,8 +12581,108 @@ export namespace Prisma {
     _max?: NestedDateTimeNullableFilter<$PrismaModel>
   }
 
+  export type NestedEnumProjectStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.ProjectStatus | EnumProjectStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.ProjectStatus[] | ListEnumProjectStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ProjectStatus[] | ListEnumProjectStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumProjectStatusFilter<$PrismaModel> | $Enums.ProjectStatus
+  }
+
+  export type NestedFloatNullableFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatNullableFilter<$PrismaModel> | number | null
+  }
+
+  export type NestedBoolNullableFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel> | null
+    not?: NestedBoolNullableFilter<$PrismaModel> | boolean | null
+  }
+
+  export type NestedEnumProjectStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.ProjectStatus | EnumProjectStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.ProjectStatus[] | ListEnumProjectStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ProjectStatus[] | ListEnumProjectStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumProjectStatusWithAggregatesFilter<$PrismaModel> | $Enums.ProjectStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumProjectStatusFilter<$PrismaModel>
+    _max?: NestedEnumProjectStatusFilter<$PrismaModel>
+  }
+
+  export type NestedFloatNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatNullableWithAggregatesFilter<$PrismaModel> | number | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _avg?: NestedFloatNullableFilter<$PrismaModel>
+    _sum?: NestedFloatNullableFilter<$PrismaModel>
+    _min?: NestedFloatNullableFilter<$PrismaModel>
+    _max?: NestedFloatNullableFilter<$PrismaModel>
+  }
+
+  export type NestedIntNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntNullableWithAggregatesFilter<$PrismaModel> | number | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _avg?: NestedFloatNullableFilter<$PrismaModel>
+    _sum?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedIntNullableFilter<$PrismaModel>
+    _max?: NestedIntNullableFilter<$PrismaModel>
+  }
+
+  export type NestedBoolNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel> | null
+    not?: NestedBoolNullableWithAggregatesFilter<$PrismaModel> | boolean | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedBoolNullableFilter<$PrismaModel>
+    _max?: NestedBoolNullableFilter<$PrismaModel>
+  }
+
+  export type NestedFloatFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel>
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatFilter<$PrismaModel> | number
+  }
+
+  export type NestedFloatWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel>
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatWithAggregatesFilter<$PrismaModel> | number
+    _count?: NestedIntFilter<$PrismaModel>
+    _avg?: NestedFloatFilter<$PrismaModel>
+    _sum?: NestedFloatFilter<$PrismaModel>
+    _min?: NestedFloatFilter<$PrismaModel>
+    _max?: NestedFloatFilter<$PrismaModel>
+  }
+
   export type SessionCreateWithoutUserInput = {
-    id: string
+    id?: string
     expiresAt: Date | string
     token: string
     createdAt?: Date | string
@@ -6950,7 +12692,7 @@ export namespace Prisma {
   }
 
   export type SessionUncheckedCreateWithoutUserInput = {
-    id: string
+    id?: string
     expiresAt: Date | string
     token: string
     createdAt?: Date | string
@@ -6970,7 +12712,7 @@ export namespace Prisma {
   }
 
   export type AccountCreateWithoutUserInput = {
-    id: string
+    id?: string
     accountId: string
     providerId: string
     accessToken?: string | null
@@ -6985,7 +12727,7 @@ export namespace Prisma {
   }
 
   export type AccountUncheckedCreateWithoutUserInput = {
-    id: string
+    id?: string
     accountId: string
     providerId: string
     accessToken?: string | null
@@ -7006,6 +12748,106 @@ export namespace Prisma {
 
   export type AccountCreateManyUserInputEnvelope = {
     data: AccountCreateManyUserInput | AccountCreateManyUserInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type ProjectCreateWithoutOwnerInput = {
+    id?: string
+    name: string
+    description: string
+    location: string
+    sector: string
+    status?: $Enums.ProjectStatus
+    capacityMW?: number | null
+    estimatedLifetimeYears?: number | null
+    estimatedCostUSD?: number | null
+    fundingNeededUSD?: number | null
+    operationalCostUSD?: number | null
+    expectedROI?: number | null
+    paybackPeriodYears?: number | null
+    carbonOffsetTonnesPerYear?: number | null
+    renewablePercentage?: number | null
+    landUseHectares?: number | null
+    waterUsageCubicMeters?: number | null
+    communityImpactScore?: number | null
+    technologyType?: string | null
+    efficiencyPercentage?: number | null
+    gridConnectivity?: boolean | null
+    storageIncluded?: boolean | null
+    averageUptimePercentage?: number | null
+    regulatoryApproval?: boolean | null
+    riskLevel?: string | null
+    climateResilienceScore?: number | null
+    legalDisputes?: boolean | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    proposal?: ProposalCreateNestedOneWithoutProjectInput
+    interests?: InterestCreateNestedManyWithoutProjectInput
+  }
+
+  export type ProjectUncheckedCreateWithoutOwnerInput = {
+    id?: string
+    name: string
+    description: string
+    location: string
+    sector: string
+    status?: $Enums.ProjectStatus
+    capacityMW?: number | null
+    estimatedLifetimeYears?: number | null
+    estimatedCostUSD?: number | null
+    fundingNeededUSD?: number | null
+    operationalCostUSD?: number | null
+    expectedROI?: number | null
+    paybackPeriodYears?: number | null
+    carbonOffsetTonnesPerYear?: number | null
+    renewablePercentage?: number | null
+    landUseHectares?: number | null
+    waterUsageCubicMeters?: number | null
+    communityImpactScore?: number | null
+    technologyType?: string | null
+    efficiencyPercentage?: number | null
+    gridConnectivity?: boolean | null
+    storageIncluded?: boolean | null
+    averageUptimePercentage?: number | null
+    regulatoryApproval?: boolean | null
+    riskLevel?: string | null
+    climateResilienceScore?: number | null
+    legalDisputes?: boolean | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    proposal?: ProposalUncheckedCreateNestedOneWithoutProjectInput
+    interests?: InterestUncheckedCreateNestedManyWithoutProjectInput
+  }
+
+  export type ProjectCreateOrConnectWithoutOwnerInput = {
+    where: ProjectWhereUniqueInput
+    create: XOR<ProjectCreateWithoutOwnerInput, ProjectUncheckedCreateWithoutOwnerInput>
+  }
+
+  export type ProjectCreateManyOwnerInputEnvelope = {
+    data: ProjectCreateManyOwnerInput | ProjectCreateManyOwnerInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type InterestCreateWithoutInvestorInput = {
+    id?: string
+    createdAt?: Date | string
+    project: ProjectCreateNestedOneWithoutInterestsInput
+  }
+
+  export type InterestUncheckedCreateWithoutInvestorInput = {
+    id?: string
+    projectId: string
+    createdAt?: Date | string
+  }
+
+  export type InterestCreateOrConnectWithoutInvestorInput = {
+    where: InterestWhereUniqueInput
+    create: XOR<InterestCreateWithoutInvestorInput, InterestUncheckedCreateWithoutInvestorInput>
+  }
+
+  export type InterestCreateManyInvestorInputEnvelope = {
+    data: InterestCreateManyInvestorInput | InterestCreateManyInvestorInput[]
     skipDuplicates?: boolean
   }
 
@@ -7074,28 +12916,110 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"Account"> | Date | string
   }
 
+  export type ProjectUpsertWithWhereUniqueWithoutOwnerInput = {
+    where: ProjectWhereUniqueInput
+    update: XOR<ProjectUpdateWithoutOwnerInput, ProjectUncheckedUpdateWithoutOwnerInput>
+    create: XOR<ProjectCreateWithoutOwnerInput, ProjectUncheckedCreateWithoutOwnerInput>
+  }
+
+  export type ProjectUpdateWithWhereUniqueWithoutOwnerInput = {
+    where: ProjectWhereUniqueInput
+    data: XOR<ProjectUpdateWithoutOwnerInput, ProjectUncheckedUpdateWithoutOwnerInput>
+  }
+
+  export type ProjectUpdateManyWithWhereWithoutOwnerInput = {
+    where: ProjectScalarWhereInput
+    data: XOR<ProjectUpdateManyMutationInput, ProjectUncheckedUpdateManyWithoutOwnerInput>
+  }
+
+  export type ProjectScalarWhereInput = {
+    AND?: ProjectScalarWhereInput | ProjectScalarWhereInput[]
+    OR?: ProjectScalarWhereInput[]
+    NOT?: ProjectScalarWhereInput | ProjectScalarWhereInput[]
+    id?: StringFilter<"Project"> | string
+    name?: StringFilter<"Project"> | string
+    description?: StringFilter<"Project"> | string
+    location?: StringFilter<"Project"> | string
+    sector?: StringFilter<"Project"> | string
+    status?: EnumProjectStatusFilter<"Project"> | $Enums.ProjectStatus
+    capacityMW?: FloatNullableFilter<"Project"> | number | null
+    estimatedLifetimeYears?: IntNullableFilter<"Project"> | number | null
+    estimatedCostUSD?: FloatNullableFilter<"Project"> | number | null
+    fundingNeededUSD?: FloatNullableFilter<"Project"> | number | null
+    operationalCostUSD?: FloatNullableFilter<"Project"> | number | null
+    expectedROI?: FloatNullableFilter<"Project"> | number | null
+    paybackPeriodYears?: IntNullableFilter<"Project"> | number | null
+    carbonOffsetTonnesPerYear?: FloatNullableFilter<"Project"> | number | null
+    renewablePercentage?: FloatNullableFilter<"Project"> | number | null
+    landUseHectares?: FloatNullableFilter<"Project"> | number | null
+    waterUsageCubicMeters?: FloatNullableFilter<"Project"> | number | null
+    communityImpactScore?: IntNullableFilter<"Project"> | number | null
+    technologyType?: StringNullableFilter<"Project"> | string | null
+    efficiencyPercentage?: FloatNullableFilter<"Project"> | number | null
+    gridConnectivity?: BoolNullableFilter<"Project"> | boolean | null
+    storageIncluded?: BoolNullableFilter<"Project"> | boolean | null
+    averageUptimePercentage?: FloatNullableFilter<"Project"> | number | null
+    regulatoryApproval?: BoolNullableFilter<"Project"> | boolean | null
+    riskLevel?: StringNullableFilter<"Project"> | string | null
+    climateResilienceScore?: IntNullableFilter<"Project"> | number | null
+    legalDisputes?: BoolNullableFilter<"Project"> | boolean | null
+    ownerId?: StringFilter<"Project"> | string
+    createdAt?: DateTimeFilter<"Project"> | Date | string
+    updatedAt?: DateTimeFilter<"Project"> | Date | string
+  }
+
+  export type InterestUpsertWithWhereUniqueWithoutInvestorInput = {
+    where: InterestWhereUniqueInput
+    update: XOR<InterestUpdateWithoutInvestorInput, InterestUncheckedUpdateWithoutInvestorInput>
+    create: XOR<InterestCreateWithoutInvestorInput, InterestUncheckedCreateWithoutInvestorInput>
+  }
+
+  export type InterestUpdateWithWhereUniqueWithoutInvestorInput = {
+    where: InterestWhereUniqueInput
+    data: XOR<InterestUpdateWithoutInvestorInput, InterestUncheckedUpdateWithoutInvestorInput>
+  }
+
+  export type InterestUpdateManyWithWhereWithoutInvestorInput = {
+    where: InterestScalarWhereInput
+    data: XOR<InterestUpdateManyMutationInput, InterestUncheckedUpdateManyWithoutInvestorInput>
+  }
+
+  export type InterestScalarWhereInput = {
+    AND?: InterestScalarWhereInput | InterestScalarWhereInput[]
+    OR?: InterestScalarWhereInput[]
+    NOT?: InterestScalarWhereInput | InterestScalarWhereInput[]
+    id?: StringFilter<"Interest"> | string
+    investorId?: StringFilter<"Interest"> | string
+    projectId?: StringFilter<"Interest"> | string
+    createdAt?: DateTimeFilter<"Interest"> | Date | string
+  }
+
   export type UserCreateWithoutSessionsInput = {
-    id: string
+    id?: string
     name: string
     email: string
     emailVerified?: boolean
-    role?: string | null
+    role?: $Enums.Role | null
     image?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     accounts?: AccountCreateNestedManyWithoutUserInput
+    projects?: ProjectCreateNestedManyWithoutOwnerInput
+    interests?: InterestCreateNestedManyWithoutInvestorInput
   }
 
   export type UserUncheckedCreateWithoutSessionsInput = {
-    id: string
+    id?: string
     name: string
     email: string
     emailVerified?: boolean
-    role?: string | null
+    role?: $Enums.Role | null
     image?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
+    projects?: ProjectUncheckedCreateNestedManyWithoutOwnerInput
+    interests?: InterestUncheckedCreateNestedManyWithoutInvestorInput
   }
 
   export type UserCreateOrConnectWithoutSessionsInput = {
@@ -7119,11 +13043,13 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
-    role?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: NullableEnumRoleFieldUpdateOperationsInput | $Enums.Role | null
     image?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     accounts?: AccountUpdateManyWithoutUserNestedInput
+    projects?: ProjectUpdateManyWithoutOwnerNestedInput
+    interests?: InterestUpdateManyWithoutInvestorNestedInput
   }
 
   export type UserUncheckedUpdateWithoutSessionsInput = {
@@ -7131,35 +13057,41 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
-    role?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: NullableEnumRoleFieldUpdateOperationsInput | $Enums.Role | null
     image?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
+    projects?: ProjectUncheckedUpdateManyWithoutOwnerNestedInput
+    interests?: InterestUncheckedUpdateManyWithoutInvestorNestedInput
   }
 
   export type UserCreateWithoutAccountsInput = {
-    id: string
+    id?: string
     name: string
     email: string
     emailVerified?: boolean
-    role?: string | null
+    role?: $Enums.Role | null
     image?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     sessions?: SessionCreateNestedManyWithoutUserInput
+    projects?: ProjectCreateNestedManyWithoutOwnerInput
+    interests?: InterestCreateNestedManyWithoutInvestorInput
   }
 
   export type UserUncheckedCreateWithoutAccountsInput = {
-    id: string
+    id?: string
     name: string
     email: string
     emailVerified?: boolean
-    role?: string | null
+    role?: $Enums.Role | null
     image?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
+    projects?: ProjectUncheckedCreateNestedManyWithoutOwnerInput
+    interests?: InterestUncheckedCreateNestedManyWithoutInvestorInput
   }
 
   export type UserCreateOrConnectWithoutAccountsInput = {
@@ -7183,11 +13115,13 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
-    role?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: NullableEnumRoleFieldUpdateOperationsInput | $Enums.Role | null
     image?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     sessions?: SessionUpdateManyWithoutUserNestedInput
+    projects?: ProjectUpdateManyWithoutOwnerNestedInput
+    interests?: InterestUpdateManyWithoutInvestorNestedInput
   }
 
   export type UserUncheckedUpdateWithoutAccountsInput = {
@@ -7195,15 +13129,571 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     emailVerified?: BoolFieldUpdateOperationsInput | boolean
-    role?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: NullableEnumRoleFieldUpdateOperationsInput | $Enums.Role | null
     image?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
+    projects?: ProjectUncheckedUpdateManyWithoutOwnerNestedInput
+    interests?: InterestUncheckedUpdateManyWithoutInvestorNestedInput
+  }
+
+  export type UserCreateWithoutProjectsInput = {
+    id?: string
+    name: string
+    email: string
+    emailVerified?: boolean
+    role?: $Enums.Role | null
+    image?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    sessions?: SessionCreateNestedManyWithoutUserInput
+    accounts?: AccountCreateNestedManyWithoutUserInput
+    interests?: InterestCreateNestedManyWithoutInvestorInput
+  }
+
+  export type UserUncheckedCreateWithoutProjectsInput = {
+    id?: string
+    name: string
+    email: string
+    emailVerified?: boolean
+    role?: $Enums.Role | null
+    image?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
+    accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
+    interests?: InterestUncheckedCreateNestedManyWithoutInvestorInput
+  }
+
+  export type UserCreateOrConnectWithoutProjectsInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutProjectsInput, UserUncheckedCreateWithoutProjectsInput>
+  }
+
+  export type ProposalCreateWithoutProjectInput = {
+    id?: string
+    aiScore: number
+    financialScore?: number | null
+    sustainabilityScore?: number | null
+    riskScore?: number | null
+    summary: string
+    report: string
+    documentUrl?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ProposalUncheckedCreateWithoutProjectInput = {
+    id?: string
+    aiScore: number
+    financialScore?: number | null
+    sustainabilityScore?: number | null
+    riskScore?: number | null
+    summary: string
+    report: string
+    documentUrl?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ProposalCreateOrConnectWithoutProjectInput = {
+    where: ProposalWhereUniqueInput
+    create: XOR<ProposalCreateWithoutProjectInput, ProposalUncheckedCreateWithoutProjectInput>
+  }
+
+  export type InterestCreateWithoutProjectInput = {
+    id?: string
+    createdAt?: Date | string
+    investor: UserCreateNestedOneWithoutInterestsInput
+  }
+
+  export type InterestUncheckedCreateWithoutProjectInput = {
+    id?: string
+    investorId: string
+    createdAt?: Date | string
+  }
+
+  export type InterestCreateOrConnectWithoutProjectInput = {
+    where: InterestWhereUniqueInput
+    create: XOR<InterestCreateWithoutProjectInput, InterestUncheckedCreateWithoutProjectInput>
+  }
+
+  export type InterestCreateManyProjectInputEnvelope = {
+    data: InterestCreateManyProjectInput | InterestCreateManyProjectInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type UserUpsertWithoutProjectsInput = {
+    update: XOR<UserUpdateWithoutProjectsInput, UserUncheckedUpdateWithoutProjectsInput>
+    create: XOR<UserCreateWithoutProjectsInput, UserUncheckedCreateWithoutProjectsInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutProjectsInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutProjectsInput, UserUncheckedUpdateWithoutProjectsInput>
+  }
+
+  export type UserUpdateWithoutProjectsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    role?: NullableEnumRoleFieldUpdateOperationsInput | $Enums.Role | null
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    sessions?: SessionUpdateManyWithoutUserNestedInput
+    accounts?: AccountUpdateManyWithoutUserNestedInput
+    interests?: InterestUpdateManyWithoutInvestorNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutProjectsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    role?: NullableEnumRoleFieldUpdateOperationsInput | $Enums.Role | null
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
+    accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
+    interests?: InterestUncheckedUpdateManyWithoutInvestorNestedInput
+  }
+
+  export type ProposalUpsertWithoutProjectInput = {
+    update: XOR<ProposalUpdateWithoutProjectInput, ProposalUncheckedUpdateWithoutProjectInput>
+    create: XOR<ProposalCreateWithoutProjectInput, ProposalUncheckedCreateWithoutProjectInput>
+    where?: ProposalWhereInput
+  }
+
+  export type ProposalUpdateToOneWithWhereWithoutProjectInput = {
+    where?: ProposalWhereInput
+    data: XOR<ProposalUpdateWithoutProjectInput, ProposalUncheckedUpdateWithoutProjectInput>
+  }
+
+  export type ProposalUpdateWithoutProjectInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    aiScore?: FloatFieldUpdateOperationsInput | number
+    financialScore?: NullableFloatFieldUpdateOperationsInput | number | null
+    sustainabilityScore?: NullableFloatFieldUpdateOperationsInput | number | null
+    riskScore?: NullableFloatFieldUpdateOperationsInput | number | null
+    summary?: StringFieldUpdateOperationsInput | string
+    report?: StringFieldUpdateOperationsInput | string
+    documentUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ProposalUncheckedUpdateWithoutProjectInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    aiScore?: FloatFieldUpdateOperationsInput | number
+    financialScore?: NullableFloatFieldUpdateOperationsInput | number | null
+    sustainabilityScore?: NullableFloatFieldUpdateOperationsInput | number | null
+    riskScore?: NullableFloatFieldUpdateOperationsInput | number | null
+    summary?: StringFieldUpdateOperationsInput | string
+    report?: StringFieldUpdateOperationsInput | string
+    documentUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type InterestUpsertWithWhereUniqueWithoutProjectInput = {
+    where: InterestWhereUniqueInput
+    update: XOR<InterestUpdateWithoutProjectInput, InterestUncheckedUpdateWithoutProjectInput>
+    create: XOR<InterestCreateWithoutProjectInput, InterestUncheckedCreateWithoutProjectInput>
+  }
+
+  export type InterestUpdateWithWhereUniqueWithoutProjectInput = {
+    where: InterestWhereUniqueInput
+    data: XOR<InterestUpdateWithoutProjectInput, InterestUncheckedUpdateWithoutProjectInput>
+  }
+
+  export type InterestUpdateManyWithWhereWithoutProjectInput = {
+    where: InterestScalarWhereInput
+    data: XOR<InterestUpdateManyMutationInput, InterestUncheckedUpdateManyWithoutProjectInput>
+  }
+
+  export type ProjectCreateWithoutProposalInput = {
+    id?: string
+    name: string
+    description: string
+    location: string
+    sector: string
+    status?: $Enums.ProjectStatus
+    capacityMW?: number | null
+    estimatedLifetimeYears?: number | null
+    estimatedCostUSD?: number | null
+    fundingNeededUSD?: number | null
+    operationalCostUSD?: number | null
+    expectedROI?: number | null
+    paybackPeriodYears?: number | null
+    carbonOffsetTonnesPerYear?: number | null
+    renewablePercentage?: number | null
+    landUseHectares?: number | null
+    waterUsageCubicMeters?: number | null
+    communityImpactScore?: number | null
+    technologyType?: string | null
+    efficiencyPercentage?: number | null
+    gridConnectivity?: boolean | null
+    storageIncluded?: boolean | null
+    averageUptimePercentage?: number | null
+    regulatoryApproval?: boolean | null
+    riskLevel?: string | null
+    climateResilienceScore?: number | null
+    legalDisputes?: boolean | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    owner: UserCreateNestedOneWithoutProjectsInput
+    interests?: InterestCreateNestedManyWithoutProjectInput
+  }
+
+  export type ProjectUncheckedCreateWithoutProposalInput = {
+    id?: string
+    name: string
+    description: string
+    location: string
+    sector: string
+    status?: $Enums.ProjectStatus
+    capacityMW?: number | null
+    estimatedLifetimeYears?: number | null
+    estimatedCostUSD?: number | null
+    fundingNeededUSD?: number | null
+    operationalCostUSD?: number | null
+    expectedROI?: number | null
+    paybackPeriodYears?: number | null
+    carbonOffsetTonnesPerYear?: number | null
+    renewablePercentage?: number | null
+    landUseHectares?: number | null
+    waterUsageCubicMeters?: number | null
+    communityImpactScore?: number | null
+    technologyType?: string | null
+    efficiencyPercentage?: number | null
+    gridConnectivity?: boolean | null
+    storageIncluded?: boolean | null
+    averageUptimePercentage?: number | null
+    regulatoryApproval?: boolean | null
+    riskLevel?: string | null
+    climateResilienceScore?: number | null
+    legalDisputes?: boolean | null
+    ownerId: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    interests?: InterestUncheckedCreateNestedManyWithoutProjectInput
+  }
+
+  export type ProjectCreateOrConnectWithoutProposalInput = {
+    where: ProjectWhereUniqueInput
+    create: XOR<ProjectCreateWithoutProposalInput, ProjectUncheckedCreateWithoutProposalInput>
+  }
+
+  export type ProjectUpsertWithoutProposalInput = {
+    update: XOR<ProjectUpdateWithoutProposalInput, ProjectUncheckedUpdateWithoutProposalInput>
+    create: XOR<ProjectCreateWithoutProposalInput, ProjectUncheckedCreateWithoutProposalInput>
+    where?: ProjectWhereInput
+  }
+
+  export type ProjectUpdateToOneWithWhereWithoutProposalInput = {
+    where?: ProjectWhereInput
+    data: XOR<ProjectUpdateWithoutProposalInput, ProjectUncheckedUpdateWithoutProposalInput>
+  }
+
+  export type ProjectUpdateWithoutProposalInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    location?: StringFieldUpdateOperationsInput | string
+    sector?: StringFieldUpdateOperationsInput | string
+    status?: EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+    capacityMW?: NullableFloatFieldUpdateOperationsInput | number | null
+    estimatedLifetimeYears?: NullableIntFieldUpdateOperationsInput | number | null
+    estimatedCostUSD?: NullableFloatFieldUpdateOperationsInput | number | null
+    fundingNeededUSD?: NullableFloatFieldUpdateOperationsInput | number | null
+    operationalCostUSD?: NullableFloatFieldUpdateOperationsInput | number | null
+    expectedROI?: NullableFloatFieldUpdateOperationsInput | number | null
+    paybackPeriodYears?: NullableIntFieldUpdateOperationsInput | number | null
+    carbonOffsetTonnesPerYear?: NullableFloatFieldUpdateOperationsInput | number | null
+    renewablePercentage?: NullableFloatFieldUpdateOperationsInput | number | null
+    landUseHectares?: NullableFloatFieldUpdateOperationsInput | number | null
+    waterUsageCubicMeters?: NullableFloatFieldUpdateOperationsInput | number | null
+    communityImpactScore?: NullableIntFieldUpdateOperationsInput | number | null
+    technologyType?: NullableStringFieldUpdateOperationsInput | string | null
+    efficiencyPercentage?: NullableFloatFieldUpdateOperationsInput | number | null
+    gridConnectivity?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    storageIncluded?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    averageUptimePercentage?: NullableFloatFieldUpdateOperationsInput | number | null
+    regulatoryApproval?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    riskLevel?: NullableStringFieldUpdateOperationsInput | string | null
+    climateResilienceScore?: NullableIntFieldUpdateOperationsInput | number | null
+    legalDisputes?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    owner?: UserUpdateOneRequiredWithoutProjectsNestedInput
+    interests?: InterestUpdateManyWithoutProjectNestedInput
+  }
+
+  export type ProjectUncheckedUpdateWithoutProposalInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    location?: StringFieldUpdateOperationsInput | string
+    sector?: StringFieldUpdateOperationsInput | string
+    status?: EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+    capacityMW?: NullableFloatFieldUpdateOperationsInput | number | null
+    estimatedLifetimeYears?: NullableIntFieldUpdateOperationsInput | number | null
+    estimatedCostUSD?: NullableFloatFieldUpdateOperationsInput | number | null
+    fundingNeededUSD?: NullableFloatFieldUpdateOperationsInput | number | null
+    operationalCostUSD?: NullableFloatFieldUpdateOperationsInput | number | null
+    expectedROI?: NullableFloatFieldUpdateOperationsInput | number | null
+    paybackPeriodYears?: NullableIntFieldUpdateOperationsInput | number | null
+    carbonOffsetTonnesPerYear?: NullableFloatFieldUpdateOperationsInput | number | null
+    renewablePercentage?: NullableFloatFieldUpdateOperationsInput | number | null
+    landUseHectares?: NullableFloatFieldUpdateOperationsInput | number | null
+    waterUsageCubicMeters?: NullableFloatFieldUpdateOperationsInput | number | null
+    communityImpactScore?: NullableIntFieldUpdateOperationsInput | number | null
+    technologyType?: NullableStringFieldUpdateOperationsInput | string | null
+    efficiencyPercentage?: NullableFloatFieldUpdateOperationsInput | number | null
+    gridConnectivity?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    storageIncluded?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    averageUptimePercentage?: NullableFloatFieldUpdateOperationsInput | number | null
+    regulatoryApproval?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    riskLevel?: NullableStringFieldUpdateOperationsInput | string | null
+    climateResilienceScore?: NullableIntFieldUpdateOperationsInput | number | null
+    legalDisputes?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    ownerId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    interests?: InterestUncheckedUpdateManyWithoutProjectNestedInput
+  }
+
+  export type UserCreateWithoutInterestsInput = {
+    id?: string
+    name: string
+    email: string
+    emailVerified?: boolean
+    role?: $Enums.Role | null
+    image?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    sessions?: SessionCreateNestedManyWithoutUserInput
+    accounts?: AccountCreateNestedManyWithoutUserInput
+    projects?: ProjectCreateNestedManyWithoutOwnerInput
+  }
+
+  export type UserUncheckedCreateWithoutInterestsInput = {
+    id?: string
+    name: string
+    email: string
+    emailVerified?: boolean
+    role?: $Enums.Role | null
+    image?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    sessions?: SessionUncheckedCreateNestedManyWithoutUserInput
+    accounts?: AccountUncheckedCreateNestedManyWithoutUserInput
+    projects?: ProjectUncheckedCreateNestedManyWithoutOwnerInput
+  }
+
+  export type UserCreateOrConnectWithoutInterestsInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutInterestsInput, UserUncheckedCreateWithoutInterestsInput>
+  }
+
+  export type ProjectCreateWithoutInterestsInput = {
+    id?: string
+    name: string
+    description: string
+    location: string
+    sector: string
+    status?: $Enums.ProjectStatus
+    capacityMW?: number | null
+    estimatedLifetimeYears?: number | null
+    estimatedCostUSD?: number | null
+    fundingNeededUSD?: number | null
+    operationalCostUSD?: number | null
+    expectedROI?: number | null
+    paybackPeriodYears?: number | null
+    carbonOffsetTonnesPerYear?: number | null
+    renewablePercentage?: number | null
+    landUseHectares?: number | null
+    waterUsageCubicMeters?: number | null
+    communityImpactScore?: number | null
+    technologyType?: string | null
+    efficiencyPercentage?: number | null
+    gridConnectivity?: boolean | null
+    storageIncluded?: boolean | null
+    averageUptimePercentage?: number | null
+    regulatoryApproval?: boolean | null
+    riskLevel?: string | null
+    climateResilienceScore?: number | null
+    legalDisputes?: boolean | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    owner: UserCreateNestedOneWithoutProjectsInput
+    proposal?: ProposalCreateNestedOneWithoutProjectInput
+  }
+
+  export type ProjectUncheckedCreateWithoutInterestsInput = {
+    id?: string
+    name: string
+    description: string
+    location: string
+    sector: string
+    status?: $Enums.ProjectStatus
+    capacityMW?: number | null
+    estimatedLifetimeYears?: number | null
+    estimatedCostUSD?: number | null
+    fundingNeededUSD?: number | null
+    operationalCostUSD?: number | null
+    expectedROI?: number | null
+    paybackPeriodYears?: number | null
+    carbonOffsetTonnesPerYear?: number | null
+    renewablePercentage?: number | null
+    landUseHectares?: number | null
+    waterUsageCubicMeters?: number | null
+    communityImpactScore?: number | null
+    technologyType?: string | null
+    efficiencyPercentage?: number | null
+    gridConnectivity?: boolean | null
+    storageIncluded?: boolean | null
+    averageUptimePercentage?: number | null
+    regulatoryApproval?: boolean | null
+    riskLevel?: string | null
+    climateResilienceScore?: number | null
+    legalDisputes?: boolean | null
+    ownerId: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    proposal?: ProposalUncheckedCreateNestedOneWithoutProjectInput
+  }
+
+  export type ProjectCreateOrConnectWithoutInterestsInput = {
+    where: ProjectWhereUniqueInput
+    create: XOR<ProjectCreateWithoutInterestsInput, ProjectUncheckedCreateWithoutInterestsInput>
+  }
+
+  export type UserUpsertWithoutInterestsInput = {
+    update: XOR<UserUpdateWithoutInterestsInput, UserUncheckedUpdateWithoutInterestsInput>
+    create: XOR<UserCreateWithoutInterestsInput, UserUncheckedCreateWithoutInterestsInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutInterestsInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutInterestsInput, UserUncheckedUpdateWithoutInterestsInput>
+  }
+
+  export type UserUpdateWithoutInterestsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    role?: NullableEnumRoleFieldUpdateOperationsInput | $Enums.Role | null
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    sessions?: SessionUpdateManyWithoutUserNestedInput
+    accounts?: AccountUpdateManyWithoutUserNestedInput
+    projects?: ProjectUpdateManyWithoutOwnerNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutInterestsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    role?: NullableEnumRoleFieldUpdateOperationsInput | $Enums.Role | null
+    image?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    sessions?: SessionUncheckedUpdateManyWithoutUserNestedInput
+    accounts?: AccountUncheckedUpdateManyWithoutUserNestedInput
+    projects?: ProjectUncheckedUpdateManyWithoutOwnerNestedInput
+  }
+
+  export type ProjectUpsertWithoutInterestsInput = {
+    update: XOR<ProjectUpdateWithoutInterestsInput, ProjectUncheckedUpdateWithoutInterestsInput>
+    create: XOR<ProjectCreateWithoutInterestsInput, ProjectUncheckedCreateWithoutInterestsInput>
+    where?: ProjectWhereInput
+  }
+
+  export type ProjectUpdateToOneWithWhereWithoutInterestsInput = {
+    where?: ProjectWhereInput
+    data: XOR<ProjectUpdateWithoutInterestsInput, ProjectUncheckedUpdateWithoutInterestsInput>
+  }
+
+  export type ProjectUpdateWithoutInterestsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    location?: StringFieldUpdateOperationsInput | string
+    sector?: StringFieldUpdateOperationsInput | string
+    status?: EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+    capacityMW?: NullableFloatFieldUpdateOperationsInput | number | null
+    estimatedLifetimeYears?: NullableIntFieldUpdateOperationsInput | number | null
+    estimatedCostUSD?: NullableFloatFieldUpdateOperationsInput | number | null
+    fundingNeededUSD?: NullableFloatFieldUpdateOperationsInput | number | null
+    operationalCostUSD?: NullableFloatFieldUpdateOperationsInput | number | null
+    expectedROI?: NullableFloatFieldUpdateOperationsInput | number | null
+    paybackPeriodYears?: NullableIntFieldUpdateOperationsInput | number | null
+    carbonOffsetTonnesPerYear?: NullableFloatFieldUpdateOperationsInput | number | null
+    renewablePercentage?: NullableFloatFieldUpdateOperationsInput | number | null
+    landUseHectares?: NullableFloatFieldUpdateOperationsInput | number | null
+    waterUsageCubicMeters?: NullableFloatFieldUpdateOperationsInput | number | null
+    communityImpactScore?: NullableIntFieldUpdateOperationsInput | number | null
+    technologyType?: NullableStringFieldUpdateOperationsInput | string | null
+    efficiencyPercentage?: NullableFloatFieldUpdateOperationsInput | number | null
+    gridConnectivity?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    storageIncluded?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    averageUptimePercentage?: NullableFloatFieldUpdateOperationsInput | number | null
+    regulatoryApproval?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    riskLevel?: NullableStringFieldUpdateOperationsInput | string | null
+    climateResilienceScore?: NullableIntFieldUpdateOperationsInput | number | null
+    legalDisputes?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    owner?: UserUpdateOneRequiredWithoutProjectsNestedInput
+    proposal?: ProposalUpdateOneWithoutProjectNestedInput
+  }
+
+  export type ProjectUncheckedUpdateWithoutInterestsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    location?: StringFieldUpdateOperationsInput | string
+    sector?: StringFieldUpdateOperationsInput | string
+    status?: EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+    capacityMW?: NullableFloatFieldUpdateOperationsInput | number | null
+    estimatedLifetimeYears?: NullableIntFieldUpdateOperationsInput | number | null
+    estimatedCostUSD?: NullableFloatFieldUpdateOperationsInput | number | null
+    fundingNeededUSD?: NullableFloatFieldUpdateOperationsInput | number | null
+    operationalCostUSD?: NullableFloatFieldUpdateOperationsInput | number | null
+    expectedROI?: NullableFloatFieldUpdateOperationsInput | number | null
+    paybackPeriodYears?: NullableIntFieldUpdateOperationsInput | number | null
+    carbonOffsetTonnesPerYear?: NullableFloatFieldUpdateOperationsInput | number | null
+    renewablePercentage?: NullableFloatFieldUpdateOperationsInput | number | null
+    landUseHectares?: NullableFloatFieldUpdateOperationsInput | number | null
+    waterUsageCubicMeters?: NullableFloatFieldUpdateOperationsInput | number | null
+    communityImpactScore?: NullableIntFieldUpdateOperationsInput | number | null
+    technologyType?: NullableStringFieldUpdateOperationsInput | string | null
+    efficiencyPercentage?: NullableFloatFieldUpdateOperationsInput | number | null
+    gridConnectivity?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    storageIncluded?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    averageUptimePercentage?: NullableFloatFieldUpdateOperationsInput | number | null
+    regulatoryApproval?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    riskLevel?: NullableStringFieldUpdateOperationsInput | string | null
+    climateResilienceScore?: NullableIntFieldUpdateOperationsInput | number | null
+    legalDisputes?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    ownerId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    proposal?: ProposalUncheckedUpdateOneWithoutProjectNestedInput
   }
 
   export type SessionCreateManyUserInput = {
-    id: string
+    id?: string
     expiresAt: Date | string
     token: string
     createdAt?: Date | string
@@ -7213,7 +13703,7 @@ export namespace Prisma {
   }
 
   export type AccountCreateManyUserInput = {
-    id: string
+    id?: string
     accountId: string
     providerId: string
     accessToken?: string | null
@@ -7225,6 +13715,44 @@ export namespace Prisma {
     password?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+  }
+
+  export type ProjectCreateManyOwnerInput = {
+    id?: string
+    name: string
+    description: string
+    location: string
+    sector: string
+    status?: $Enums.ProjectStatus
+    capacityMW?: number | null
+    estimatedLifetimeYears?: number | null
+    estimatedCostUSD?: number | null
+    fundingNeededUSD?: number | null
+    operationalCostUSD?: number | null
+    expectedROI?: number | null
+    paybackPeriodYears?: number | null
+    carbonOffsetTonnesPerYear?: number | null
+    renewablePercentage?: number | null
+    landUseHectares?: number | null
+    waterUsageCubicMeters?: number | null
+    communityImpactScore?: number | null
+    technologyType?: string | null
+    efficiencyPercentage?: number | null
+    gridConnectivity?: boolean | null
+    storageIncluded?: boolean | null
+    averageUptimePercentage?: number | null
+    regulatoryApproval?: boolean | null
+    riskLevel?: string | null
+    climateResilienceScore?: number | null
+    legalDisputes?: boolean | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type InterestCreateManyInvestorInput = {
+    id?: string
+    projectId: string
+    createdAt?: Date | string
   }
 
   export type SessionUpdateWithoutUserInput = {
@@ -7300,6 +13828,148 @@ export namespace Prisma {
     password?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ProjectUpdateWithoutOwnerInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    location?: StringFieldUpdateOperationsInput | string
+    sector?: StringFieldUpdateOperationsInput | string
+    status?: EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+    capacityMW?: NullableFloatFieldUpdateOperationsInput | number | null
+    estimatedLifetimeYears?: NullableIntFieldUpdateOperationsInput | number | null
+    estimatedCostUSD?: NullableFloatFieldUpdateOperationsInput | number | null
+    fundingNeededUSD?: NullableFloatFieldUpdateOperationsInput | number | null
+    operationalCostUSD?: NullableFloatFieldUpdateOperationsInput | number | null
+    expectedROI?: NullableFloatFieldUpdateOperationsInput | number | null
+    paybackPeriodYears?: NullableIntFieldUpdateOperationsInput | number | null
+    carbonOffsetTonnesPerYear?: NullableFloatFieldUpdateOperationsInput | number | null
+    renewablePercentage?: NullableFloatFieldUpdateOperationsInput | number | null
+    landUseHectares?: NullableFloatFieldUpdateOperationsInput | number | null
+    waterUsageCubicMeters?: NullableFloatFieldUpdateOperationsInput | number | null
+    communityImpactScore?: NullableIntFieldUpdateOperationsInput | number | null
+    technologyType?: NullableStringFieldUpdateOperationsInput | string | null
+    efficiencyPercentage?: NullableFloatFieldUpdateOperationsInput | number | null
+    gridConnectivity?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    storageIncluded?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    averageUptimePercentage?: NullableFloatFieldUpdateOperationsInput | number | null
+    regulatoryApproval?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    riskLevel?: NullableStringFieldUpdateOperationsInput | string | null
+    climateResilienceScore?: NullableIntFieldUpdateOperationsInput | number | null
+    legalDisputes?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    proposal?: ProposalUpdateOneWithoutProjectNestedInput
+    interests?: InterestUpdateManyWithoutProjectNestedInput
+  }
+
+  export type ProjectUncheckedUpdateWithoutOwnerInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    location?: StringFieldUpdateOperationsInput | string
+    sector?: StringFieldUpdateOperationsInput | string
+    status?: EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+    capacityMW?: NullableFloatFieldUpdateOperationsInput | number | null
+    estimatedLifetimeYears?: NullableIntFieldUpdateOperationsInput | number | null
+    estimatedCostUSD?: NullableFloatFieldUpdateOperationsInput | number | null
+    fundingNeededUSD?: NullableFloatFieldUpdateOperationsInput | number | null
+    operationalCostUSD?: NullableFloatFieldUpdateOperationsInput | number | null
+    expectedROI?: NullableFloatFieldUpdateOperationsInput | number | null
+    paybackPeriodYears?: NullableIntFieldUpdateOperationsInput | number | null
+    carbonOffsetTonnesPerYear?: NullableFloatFieldUpdateOperationsInput | number | null
+    renewablePercentage?: NullableFloatFieldUpdateOperationsInput | number | null
+    landUseHectares?: NullableFloatFieldUpdateOperationsInput | number | null
+    waterUsageCubicMeters?: NullableFloatFieldUpdateOperationsInput | number | null
+    communityImpactScore?: NullableIntFieldUpdateOperationsInput | number | null
+    technologyType?: NullableStringFieldUpdateOperationsInput | string | null
+    efficiencyPercentage?: NullableFloatFieldUpdateOperationsInput | number | null
+    gridConnectivity?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    storageIncluded?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    averageUptimePercentage?: NullableFloatFieldUpdateOperationsInput | number | null
+    regulatoryApproval?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    riskLevel?: NullableStringFieldUpdateOperationsInput | string | null
+    climateResilienceScore?: NullableIntFieldUpdateOperationsInput | number | null
+    legalDisputes?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    proposal?: ProposalUncheckedUpdateOneWithoutProjectNestedInput
+    interests?: InterestUncheckedUpdateManyWithoutProjectNestedInput
+  }
+
+  export type ProjectUncheckedUpdateManyWithoutOwnerInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    location?: StringFieldUpdateOperationsInput | string
+    sector?: StringFieldUpdateOperationsInput | string
+    status?: EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+    capacityMW?: NullableFloatFieldUpdateOperationsInput | number | null
+    estimatedLifetimeYears?: NullableIntFieldUpdateOperationsInput | number | null
+    estimatedCostUSD?: NullableFloatFieldUpdateOperationsInput | number | null
+    fundingNeededUSD?: NullableFloatFieldUpdateOperationsInput | number | null
+    operationalCostUSD?: NullableFloatFieldUpdateOperationsInput | number | null
+    expectedROI?: NullableFloatFieldUpdateOperationsInput | number | null
+    paybackPeriodYears?: NullableIntFieldUpdateOperationsInput | number | null
+    carbonOffsetTonnesPerYear?: NullableFloatFieldUpdateOperationsInput | number | null
+    renewablePercentage?: NullableFloatFieldUpdateOperationsInput | number | null
+    landUseHectares?: NullableFloatFieldUpdateOperationsInput | number | null
+    waterUsageCubicMeters?: NullableFloatFieldUpdateOperationsInput | number | null
+    communityImpactScore?: NullableIntFieldUpdateOperationsInput | number | null
+    technologyType?: NullableStringFieldUpdateOperationsInput | string | null
+    efficiencyPercentage?: NullableFloatFieldUpdateOperationsInput | number | null
+    gridConnectivity?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    storageIncluded?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    averageUptimePercentage?: NullableFloatFieldUpdateOperationsInput | number | null
+    regulatoryApproval?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    riskLevel?: NullableStringFieldUpdateOperationsInput | string | null
+    climateResilienceScore?: NullableIntFieldUpdateOperationsInput | number | null
+    legalDisputes?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type InterestUpdateWithoutInvestorInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    project?: ProjectUpdateOneRequiredWithoutInterestsNestedInput
+  }
+
+  export type InterestUncheckedUpdateWithoutInvestorInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    projectId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type InterestUncheckedUpdateManyWithoutInvestorInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    projectId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type InterestCreateManyProjectInput = {
+    id?: string
+    investorId: string
+    createdAt?: Date | string
+  }
+
+  export type InterestUpdateWithoutProjectInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    investor?: UserUpdateOneRequiredWithoutInterestsNestedInput
+  }
+
+  export type InterestUncheckedUpdateWithoutProjectInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    investorId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type InterestUncheckedUpdateManyWithoutProjectInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    investorId?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
 

@@ -40,6 +40,7 @@ const signUpSchema = z
     passwordConfirmation: z
       .string()
       .min(1, { message: "Please confirm password" }),
+    role: z.enum(["investor", "innovator"]),
   })
   .refine((data) => data.password === data.passwordConfirmation, {
     message: "Passwords do not match",
@@ -60,19 +61,30 @@ export function SignUpForm() {
       email: "",
       password: "",
       passwordConfirmation: "",
+      role: "investor",
     },
   });
 
-  async function onSubmit({ email, password, name }: SignUpValues) {
+  async function onSubmit({ email, password, name, role }: SignUpValues) {
     setError(null);
 
-    const {error} = await signUp.email({
-        email,password,name, callbackURL:"/"
-    })
+    const { error } = await signUp.email({
+      email,
+      password,
+      name,
+      callbackURL: "/",
+    });
 
     if (error) {
       setError(error.message || "Something went wrong");
     } else {
+      try {
+        await fetch("/api/user/role", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ role }),
+        });
+      } catch {}
       toast.success("Signed up successfully");
       router.push("/dashboard");
     }
@@ -153,6 +165,39 @@ export function SignUpForm() {
                       placeholder="Confirm password"
                       {...field}
                     />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+
+            <FormField
+              control={form.control}
+              name="role"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Role</FormLabel>
+                  <FormControl>
+                    <div className="grid grid-cols-2 gap-2">
+                      <label className="flex cursor-pointer items-center gap-2 rounded-md border p-2 text-sm">
+                        <input
+                          type="radio"
+                          value="investor"
+                          checked={field.value === "investor"}
+                          onChange={() => field.onChange("investor")}
+                        />
+                        Investor
+                      </label>
+                      <label className="flex cursor-pointer items-center gap-2 rounded-md border p-2 text-sm">
+                        <input
+                          type="radio"
+                          value="innovator"
+                          checked={field.value === "innovator"}
+                          onChange={() => field.onChange("innovator")}
+                        />
+                        Innovator
+                      </label>
+                    </div>
                   </FormControl>
                   <FormMessage />
                 </FormItem>
