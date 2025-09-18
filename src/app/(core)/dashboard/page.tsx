@@ -15,7 +15,7 @@ export default async function Page() {
   }
 
   if (role === "innovator") {
-    redirect("/dashboard/innovator");
+    redirect("/dashboard/innovator/projects");
   }
 
   redirect("/");

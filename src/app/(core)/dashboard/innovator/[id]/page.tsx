@@ -2,6 +2,7 @@ import prisma from "@/lib/prisma";
 import { getServerSession } from "@/lib/get-session";
 import { redirect, notFound } from "next/navigation";
 import { AssessButtons } from "./assess-buttons";
+import { BookmarkIcon } from "lucide-react";
 
 interface Props {
   params: Promise<{ id: string }>;
@@ -15,7 +16,14 @@ export default async function InnovatorProjectDetail({ params }: Props) {
 
   const project = await prisma.project.findFirst({
     where: { id, ownerId: session.user.id },
-    include: { proposal: true },
+    include: {
+      proposal: true,
+      _count: { select: { interests: true } },
+      interests: {
+        include: { investor: { select: { name: true, email: true } } },
+        orderBy: { createdAt: "desc" },
+      },
+    },
   });
   if (!project) notFound();
 
@@ -42,6 +50,32 @@ export default async function InnovatorProjectDetail({ params }: Props) {
         />
         <Info label="Expected ROI (%)" value={project.expectedROI} />
         <Info label="Status" value={project.status} />
+      </section>
+
+      <section className="rounded-lg border p-4">
+        <h2 className="mb-2 text-lg font-medium">Investor Interest</h2>
+        <div className="flex items-center gap-2 text-sm text-muted-foreground">
+          <BookmarkIcon />
+          <span>{project._count.interests} interested investors</span>
+        </div>
+        {project.interests.length > 0 && (
+          <div className="mt-3 space-y-2">
+            {project.interests.map((it) => (
+              <div
+                key={it.id}
+                className="flex items-center justify-between text-sm"
+              >
+                <span>{it.investor.name}</span>
+                <a
+                  className="text-blue-600 hover:underline"
+                  href={`mailto:${it.investor.email}`}
+                >
+                  {it.investor.email}
+                </a>
+              </div>
+            ))}
+          </div>
+        )}
       </section>
 
       <section className="rounded-lg border p-4">
@@ -111,5 +145,7 @@ function formatUSD(value?: number | null) {
     maximumFractionDigits: 0,
   }).format(value);
 }
+
+
 
 // Client buttons moved to separate file

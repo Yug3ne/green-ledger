@@ -2,6 +2,7 @@ import prisma from "@/lib/prisma";
 import { getServerSession } from "@/lib/get-session";
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { BookmarkIcon } from "lucide-react";
 
 export default async function InnovatorProjectsList() {
   const session = await getServerSession();
@@ -12,7 +13,7 @@ export default async function InnovatorProjectsList() {
   const projects = await prisma.project.findMany({
     where: { ownerId: session.user.id },
     orderBy: { createdAt: "desc" },
-    include: { proposal: true },
+    include: { proposal: true, _count: { select: { interests: true } } },
   });
 
   return (
@@ -52,6 +53,10 @@ export default async function InnovatorProjectsList() {
                 <Score label="Sus" value={p.proposal.sustainabilityScore} />
               </div>
             )}
+            <div className="mt-3 flex items-center gap-2 text-xs text-muted-foreground">
+              <BookmarkIcon />
+              <span>{p._count.interests}</span>
+            </div>
           </Link>
         ))}
         {projects.length === 0 && (

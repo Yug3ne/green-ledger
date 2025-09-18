@@ -20,11 +20,21 @@ export async function Navbar() {
         </Link>
         <div className="flex items-center gap-2">
           {user.role === "innovator" && (
+            <>
+              <Link
+                href="/dashboard/innovator/projects"
+                className="rounded-md border px-3 py-2 text-sm hover:bg-accent"
+              >
+                My Projects
+              </Link>
+            </>
+          )}
+          {user.role === "investor" && (
             <Link
-              href="/dashboard/innovator/projects"
+              href="/dashboard/investor/interests"
               className="rounded-md border px-3 py-2 text-sm hover:bg-accent"
             >
-              My Projects
+              My Interests
             </Link>
           )}
           <UserDropdown user={user} />

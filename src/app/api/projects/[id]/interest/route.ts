@@ -1,11 +1,12 @@
 import prisma from "@/lib/prisma";
 import { getServerSession } from "@/lib/get-session";
-import { NextResponse } from "next/server";
+import { NextResponse, type NextRequest } from "next/server";
 
 export async function POST(
-  _req: Request,
-  { params }: { params: { id: string } }
+  _req: NextRequest,
+  { params }: { params: Promise<{ id: string }> }
 ) {
+  const { id } = await params; 
   try {
     const session = await getServerSession();
     if (!session?.user) {
@@ -15,7 +16,7 @@ export async function POST(
       return NextResponse.json({ error: "Forbidden" }, { status: 403 });
     }
 
-    const projectId = params.id;
+    const projectId = id;
     const project = await prisma.project.findFirst({
       where: { id: projectId, status: "APPROVED" },
       select: { id: true },
@@ -41,9 +42,6 @@ export async function POST(
     return NextResponse.json({ ok: true, interestId: interest.id });
   } catch (err) {
     console.error("interest_api_error", err);
-    return NextResponse.json(
-      { error: "Internal Server Error" },
-      { status: 500 }
-    );
+    return NextResponse.json({ error: "Internal Server Error" }, { status: 500 });
   }
 }
